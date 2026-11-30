@@ -4180,6 +4180,10 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
 .clbar .iconbtn, .clbar .langbtn { height: 38px; }
 .clbar .iconbtn { width: 38px; }
 .clback { flex: none; width: 38px; height: 38px; }
+.clpw { position: relative; margin-top: 10px; }
+.clpw .cloudin { width: 100%; padding-right: 48px; box-sizing: border-box; }
+.cleye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; border-radius: 10px; }
+.cleye:active { background: var(--surface-2); }
 /* Oyunu geç */
 .skipbtn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 11px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--fg) 22%, transparent); background: var(--surface); color: var(--fg); font: 800 12px/1 inherit; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .skipbtn.ingate { width: 100%; justify-content: center; height: 44px; margin-top: 10px; }
@@ -23907,15 +23911,17 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   /* ---------- Hesap ve İstatistik (Supabase) ---------- */
   var CLTX = {
     tr: {
-      acct: 'HESAP', login: 'Kullanıcı adı ile giriş', loginSub: 'İstatistiklerin hesabında saklansın', signed: 'Giriş yapıldı', myStats: 'İstatistiklerim', myStatsSub: 'Oyun oyun kazanma sayıların', logout: 'Çıkış yap',
-      title: 'Giriş yap', title2: 'Hesap oluştur', intro: 'Kullanıcı adı ve şifrenle giriş yap. Hesabın yoksa “Hesap oluştur”a dokun.', intro2: 'Bir kullanıcı adı ve şifre seç. İstatistiklerin bu hesapta saklanır.', email: 'Kullanıcı adın', pass: 'Şifre (en az 6 karakter)', send: 'Giriş yap', sending: 'Bekle…', create: 'Hesap oluştur', toCreate: 'Hesabın yok mu? Hesap oluştur', toLogin: 'Zaten hesabın var mı? Giriş yap', badPass: 'Şifre en az 6 karakter olmalı.', wrongLogin: 'Kullanıcı adı ya da şifre yanlış.', exists: 'Bu kullanıcı adı alınmış, başka bir tane dene.', needConfirm: 'Hesap açıldı ama e-posta onayı gerekiyor. Supabase’te “Confirm email” kapalı olmalı.',
-      note: 'Şifre sıfırlama yok, şifreni bir yere not et.', badEmail: 'Kullanıcı adı 3–20 karakter olmalı (harf, rakam, nokta, tire, alt çizgi).', badCode: 'Kod yanlış ya da süresi dolmuş.', netErr: 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.', rate: 'Çok sık denendi, biraz bekleyip tekrar dene.', sent: 'Kod gönderildi.', welcome: 'Giriş yapıldı', bye: 'Çıkış yapıldı',
+      showPw: 'Şifreyi göster', hidePw: 'Şifreyi gizle', forgot: 'Şifremi unuttum', forgotTitle: 'Şifremi unuttum', forgotIntro: 'Hesabını açarken kullandığın e-postayı yaz, sıfırlama bağlantısı gönderelim.', sendLink: 'Bağlantı gönder', linkSent: 'Sıfırlama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.', backLogin: 'Girişe dön', pass2: 'Şifreyi tekrar yaz', mismatch: 'Şifreler aynı değil.', resetTitle: 'Yeni şifre belirle', resetIntro: 'Yeni şifreni iki kez yaz.', saveBtn: 'Şifreyi kaydet', pwSaved: 'Şifren güncellendi', notConfirmed: 'Bu hesabın e-postası onaylanmamış görünüyor. Supabase panelinde Authentication → Users bölümünden bu kullanıcıyı silip yeniden kayıt ol.', linkExpired: 'Bağlantının süresi dolmuş ya da geçersiz. Yeniden iste.', mailFail: 'Mail gönderilemedi', errCode: 'Hata kodu',
+      acct: 'HESAP', login: 'E-posta ile giriş', loginSub: 'İstatistiklerin hesabında saklansın', signed: 'Giriş yapıldı', myStats: 'İstatistiklerim', myStatsSub: 'Oyun oyun kazanma sayıların', logout: 'Çıkış yap',
+      title: 'Giriş yap', title2: 'Hesap oluştur', intro: 'E-posta ve şifrenle giriş yap. Hesabın yoksa “Hesap oluştur”a dokun.', intro2: 'Bir e-posta ve şifre seç. İstatistiklerin bu hesapta saklanır.', email: 'E-posta adresin', pass: 'Şifre (en az 6 karakter)', send: 'Giriş yap', sending: 'Bekle…', create: 'Hesap oluştur', toCreate: 'Hesabın yok mu? Hesap oluştur', toLogin: 'Zaten hesabın var mı? Giriş yap', badPass: 'Şifre en az 6 karakter olmalı.', wrongLogin: 'E-posta ya da şifre yanlış.', exists: 'Bu e-posta ile zaten hesap var, giriş yapmayı dene.', needConfirm: 'Hesap açıldı ama e-posta onayı gerekiyor. Supabase’te “Confirm email” kapalı olmalı.',
+      note: 'E-postan yalnızca giriş ve istatistiklerin için kullanılır.', badEmail: 'Geçerli bir e-posta yaz.', badCode: 'Kod yanlış ya da süresi dolmuş.', netErr: 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.', rate: 'Çok sık denendi, biraz bekleyip tekrar dene.', sent: 'Kod gönderildi.', welcome: 'Giriş yapıldı', bye: 'Çıkış yapıldı',
       needSign: '🔒 Fotoğraf yüklemek için giriş yapmanız gerekiyor.', avUpIn: '📷 Galeriden fotoğraf yükle. Odadaki oyuncular emojini görür.', avUpOut: '🔒 Fotoğraf yüklemek için giriş yapmanız gerekiyor.', pgTitle: 'Profil', guestBadge: 'Misafir', pickTitle: 'Avatar seç', photoBtn: '📷 Galeriden fotoğraf seç', photoLock: '🔒 Fotoğraf eklemek için giriş yap', stGuest: 'Giriş yaparsan oynadığın maçlar, galibiyetlerin ve en iyi skorların burada görünür ve hesabında kaydedilir.', needLogin: 'Giriş yap / Hesap oluştur', stHead: 'İstatistikler', wTitle: 'Hoş geldin!', wText: 'Giriş yaparsan oyun istatistiklerin hesabında saklanır.', perk1: 'Maç, galibiyet ve en iyi skorların kaydedilir', perk2: 'Uygulama güncellense ya da telefon değişse bile kaybolmaz', perk3: 'Profil fotoğrafı ve takma ad ekleyebilirsin', loginBtn: 'Giriş yap / Hesap oluştur', guest: 'Misafir olarak devam et', guestNote: 'Misafirken de oynayabilirsin ama istatistikler kaydedilmez.', saved: 'İstatistiklerin bu hesaba kaydediliyor', nickLbl: 'Takma ad', nickSave: 'Kaydet', nickShort: 'En az 2 karakter yaz.', nickOk: 'Takma ad güncellendi', avOk: 'Fotoğraf güncellendi', badImg: 'Bu fotoğraf açılamadı, başka bir tane dene.', avDel: 'Fotoğrafı kaldır', avDeleted: 'Fotoğraf kaldırıldı', r1: 'Çaylak', r2: 'Oyuncu', r3: 'Usta', r4: 'Şampiyon', r5: 'Efsane', games: 'Oyun', fav: 'En çok oynanan', bestRate: 'En iyi oran', matchWord: 'maç', winWord: 'galibiyet', stTitle: 'İstatistiklerim', stEmpty: 'Henüz kayıtlı maç yok. Odada ya da bot maçında oynadıkça burada görünür.', plays: 'Maç', wins: 'Galibiyet', best: 'En iyi', rate: 'Kazanma', stNote: 'Tek başına deneme oyunları sayılmaz, sadece maçlar sayılır.', close: 'Kapat', total: 'Toplam', loading: 'Yükleniyor…'
     },
     en: {
-      acct: 'ACCOUNT', login: 'Sign in with username', loginSub: 'Keep your stats in your account', signed: 'Signed in', myStats: 'My stats', myStatsSub: 'Your wins in every game', logout: 'Sign out',
-      title: 'Sign in', title2: 'Create account', intro: 'Sign in with your username and password. No account yet? Tap “Create account”.', intro2: 'Pick a username and password. Your stats are saved in this account.', email: 'Your username', pass: 'Password (min 6 characters)', send: 'Sign in', sending: 'Please wait…', create: 'Create account', toCreate: 'No account? Create one', toLogin: 'Already have an account? Sign in', badPass: 'Password must be at least 6 characters.', wrongLogin: 'Username or password is wrong.', exists: 'This username is taken, try another one.', needConfirm: 'Account created but email confirmation is required. “Confirm email” must be off in Supabase.',
-      note: 'There is no password reset, so write your password down.', badEmail: 'Username must be 3–20 characters (letters, digits, dot, dash, underscore).', badCode: 'The code is wrong or has expired.', netErr: 'Could not connect. Check your internet and try again.', rate: 'Too many tries, wait a bit and try again.', sent: 'Code sent.', welcome: 'Signed in', bye: 'Signed out',
+      showPw: 'Show password', hidePw: 'Hide password', forgot: 'Forgot password', forgotTitle: 'Forgot password', forgotIntro: 'Type the email you signed up with and we will send a reset link.', sendLink: 'Send link', linkSent: 'Reset link sent. Check your inbox and spam folder.', backLogin: 'Back to sign in', pass2: 'Repeat password', mismatch: 'Passwords do not match.', resetTitle: 'Set a new password', resetIntro: 'Type your new password twice.', saveBtn: 'Save password', pwSaved: 'Password updated', notConfirmed: 'This account looks unconfirmed. In the Supabase dashboard go to Authentication → Users, delete this user and sign up again.', linkExpired: 'The link has expired or is invalid. Request a new one.', mailFail: 'Could not send mail', errCode: 'Error code',
+      acct: 'ACCOUNT', login: 'Sign in with email', loginSub: 'Keep your stats in your account', signed: 'Signed in', myStats: 'My stats', myStatsSub: 'Your wins in every game', logout: 'Sign out',
+      title: 'Sign in', title2: 'Create account', intro: 'Sign in with your email and password. No account yet? Tap “Create account”.', intro2: 'Pick an email and password. Your stats are saved in this account.', email: 'Your email address', pass: 'Password (min 6 characters)', send: 'Sign in', sending: 'Please wait…', create: 'Create account', toCreate: 'No account? Create one', toLogin: 'Already have an account? Sign in', badPass: 'Password must be at least 6 characters.', wrongLogin: 'Wrong email or password.', exists: 'An account with this email already exists, try signing in.', needConfirm: 'Account created but email confirmation is required. “Confirm email” must be off in Supabase.',
+      note: 'Your email is only used for signing in and your stats.', badEmail: 'Enter a valid email.', badCode: 'The code is wrong or has expired.', netErr: 'Could not connect. Check your internet and try again.', rate: 'Too many tries, wait a bit and try again.', sent: 'Code sent.', welcome: 'Signed in', bye: 'Signed out',
       needSign: '🔒 You need to sign in to upload a photo.', avUpIn: '📷 Upload a photo from your gallery. Players in rooms see your emoji.', avUpOut: '🔒 You need to sign in to upload a photo.', pgTitle: 'Profile', guestBadge: 'Guest', pickTitle: 'Pick an avatar', photoBtn: '📷 Choose photo from gallery', photoLock: '🔒 Sign in to add a photo', stGuest: 'Sign in and your matches, wins and best scores show up here and are saved to your account.', needLogin: 'Sign in / Create account', stHead: 'Stats', wTitle: 'Welcome!', wText: 'Sign in and your game stats are saved in your account.', perk1: 'Matches, wins and best scores are saved', perk2: 'They survive app updates and switching phones', perk3: 'Add a profile photo and a nickname', loginBtn: 'Sign in / Create account', guest: 'Continue as guest', guestNote: 'You can play as a guest, but stats are not saved.', saved: 'Your stats are being saved to this account', nickLbl: 'Nickname', nickSave: 'Save', nickShort: 'Type at least 2 characters.', nickOk: 'Nickname updated', avOk: 'Photo updated', badImg: 'This photo could not be opened, try another.', avDel: 'Remove photo', avDeleted: 'Photo removed', r1: 'Rookie', r2: 'Player', r3: 'Master', r4: 'Champion', r5: 'Legend', games: 'Games', fav: 'Most played', bestRate: 'Best rate', matchWord: 'played', winWord: 'wins', stTitle: 'My stats', stEmpty: 'No matches recorded yet. They show up here as you play in rooms or bot matches.', plays: 'Played', wins: 'Wins', best: 'Best', rate: 'Win rate', stNote: 'Solo practice games do not count, only matches do.', close: 'Close', total: 'Total', loading: 'Loading…'
     }
   };
@@ -23987,7 +23993,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     var g = $('cloudGroup'), l = $('cloudLbl'); if (!g) return; if (l) l.textContent = clt('acct');
     var h;
     if (!Cloud.s) h = '<button class="row" id="clLogin" type="button"><span class="rtile">👤</span><span class="rtext"><span class="rlabel">' + escH(clt('login')) + '</span><span class="rsub">' + escH(clt('loginSub')) + '</span></span></button>';
-    else h = '<div class="row" style="cursor:default"><span class="rtile">✅</span><span class="rtext"><span class="rlabel" style="overflow:hidden;text-overflow:ellipsis">' + escH(cloudWho(Cloud.s.em)) + '</span><span class="rsub">' + escH(clt('signed')) + '</span></span></div>' +
+    else h = '<div class="row" style="cursor:default"><span class="rtile">✅</span><span class="rtext"><span class="rlabel" style="overflow:hidden;text-overflow:ellipsis">' + escH(Cloud.s.em || '') + '</span><span class="rsub">' + escH(clt('signed')) + '</span></span></div>' +
       '<button class="row" id="clStats" type="button"><span class="rtile">📊</span><span class="rtext"><span class="rlabel">' + escH(clt('myStats')) + '</span><span class="rsub">' + escH(clt('myStatsSub')) + '</span></span></button>' +
       '<button class="row" id="clOut" type="button"><span class="rtile">↩</span><span class="rtext"><span class="rlabel">' + escH(clt('logout')) + '</span></span></button>';
     if (g._h !== h) { g._h = h; g.innerHTML = h; }
@@ -24010,19 +24016,21 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     document.body.appendChild(o); return o;
   }
   function cloudMsg(t, ok) { var m = $('cloudMsg'); if (m) { m.textContent = t || ''; m.className = 'cloudmsg' + (ok ? ' ok' : ''); } }
-  var CL_DOM = '@zihinarenasi.app';
-  function cloudMapId(v) {
-    v = String(v || '').trim();
-    if (v.indexOf('@') >= 0) return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v.toLowerCase() : '';
-    v = v.toLowerCase().replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/i̇/g, 'i');
-    return /^[a-z0-9][a-z0-9._-]{2,19}$/.test(v) ? v + CL_DOM : '';
-  }
-  function cloudWho(em) { em = String(em || ''); return em.slice(-CL_DOM.length) === CL_DOM ? '@' + em.slice(0, -CL_DOM.length) : em; }
+  var CL_EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var CL_EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function clPwHtml(id, ph, ac) { return '<div class="clpw"><input class="cloudin" id="' + id + '" type="password" autocomplete="' + ac + '" autocapitalize="off" spellcheck="false" placeholder="' + escH(ph) + '"><button class="cleye" type="button" data-for="' + id + '" aria-label="' + escH(clt('showPw')) + '">' + CL_EYE + '</button></div>'; }
+  function clEmHtml() { return '<input class="cloudin" id="clEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + escH(clt('email')) + '" value="' + escH(Cloud.email || '') + '">'; }
   function cloudAuthStep(mode) {
-    var cr = mode === 'create';
-    cloudOpen('<h3>' + escH(clt(cr ? 'title2' : 'title')) + '</h3><p class="cloudp">' + escH(clt(cr ? 'intro2' : 'intro')) + '</p><input class="cloudin" id="clEm" type="text" inputmode="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="' + escH(clt('email')) + '" value="' + escH(Cloud.email || '') + '"><input class="cloudin" id="clPw" type="password" autocomplete="' + (cr ? 'new-password' : 'current-password') + '" placeholder="' + escH(clt('pass')) + '" style="margin-top:10px"><div class="cloudmsg" id="cloudMsg"></div><button class="pbtn big" id="clGo" type="button" data-mode="' + mode + '">' + escH(clt(cr ? 'create' : 'send')) + '</button><button class="cloudlink" id="clSwap" type="button" data-mode="' + (cr ? 'login' : 'create') + '">' + escH(clt(cr ? 'toLogin' : 'toCreate')) + '</button><p class="cloudnote">' + escH(clt('note')) + '</p>');
-    setTimeout(function () { var i = $('clEm'); if (i) i.focus(); }, 60);
+    var h;
+    if (mode === 'forgot') h = '<h3>' + escH(clt('forgotTitle')) + '</h3><p class="cloudp">' + escH(clt('forgotIntro')) + '</p>' + clEmHtml() + '<div class="cloudmsg" id="cloudMsg"></div><button class="pbtn big" id="clGo" type="button" data-mode="forgot">' + escH(clt('sendLink')) + '</button><button class="cloudlink" id="clSwap" type="button" data-mode="login">' + escH(clt('backLogin')) + '</button>';
+    else if (mode === 'reset') h = '<h3>' + escH(clt('resetTitle')) + '</h3><p class="cloudp">' + escH(clt('resetIntro')) + '</p>' + clPwHtml('clPw', clt('pass'), 'new-password') + clPwHtml('clPw2', clt('pass2'), 'new-password') + '<div class="cloudmsg" id="cloudMsg"></div><button class="pbtn big" id="clGo" type="button" data-mode="reset">' + escH(clt('saveBtn')) + '</button>';
+    else { var cr = mode === 'create';
+      h = '<h3>' + escH(clt(cr ? 'title2' : 'title')) + '</h3><p class="cloudp">' + escH(clt(cr ? 'intro2' : 'intro')) + '</p>' + clEmHtml() + clPwHtml('clPw', clt('pass'), cr ? 'new-password' : 'current-password') + (cr ? clPwHtml('clPw2', clt('pass2'), 'new-password') : '') + '<div class="cloudmsg" id="cloudMsg"></div><button class="pbtn big" id="clGo" type="button" data-mode="' + mode + '">' + escH(clt(cr ? 'create' : 'send')) + '</button>' + (cr ? '' : '<button class="cloudlink" id="clForgot" type="button">' + escH(clt('forgot')) + '</button>') + '<button class="cloudlink" id="clSwap" type="button" data-mode="' + (cr ? 'login' : 'create') + '">' + escH(clt(cr ? 'toLogin' : 'toCreate')) + '</button><p class="cloudnote">' + escH(clt('note')) + '</p>'; }
+    cloudOpen(h);
+    setTimeout(function () { var i = $('clEm') || $('clPw'); if (i) i.focus(); }, 60);
   }
+  function cloudRedirect() { try { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : ''; } catch (e) { return ''; } }
+  function cloudDiag(r) { var j = r && r.j || {}, c = j.error_code || j.code || j.msg || j.error_description || j.message || (r && r.status) || ''; return clt('errCode') + ': ' + c; }
   var CLAV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
   function cloudAv() { var v = ''; try { v = Cloud.s ? (Prefs.get('zihin.sbav') || '') : ''; } catch (e) {} return CLAV_RE.test(v) ? v : ''; }
   function cloudNick() { try { return Online.nick(); } catch (e) { return Prefs.get('zihin.nick') || ''; } }
@@ -24084,7 +24092,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     var pick = has ? '<button class="cloudlink" id="clAvDel" type="button">' + escH(clt('avDel')) + '</button>' : '';
     var h = cloudHeader() + '<div class="clpgh">' + escH(clt('pgTitle')) + '</div><div class="clhero"><button class="clavbtn" id="clAv" type="button" aria-label="' + escH(clt('pickTitle')) + '">' + cloudAvHtml(true) + '<span class="clcam"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></span></button>' +
       '<div id="clNickBox" class="clnickbox"><span class="clnick">' + escH(cloudNick()) + '</span><button class="clpen" id="clNickEdit" type="button" aria-label="' + escH(clt('nickLbl')) + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button></div>' +
-      (si ? '<div class="clmail">' + escH(cloudWho(Cloud.s.em)) + '</div><div class="clrank">' + escH(clt(rk[1])) + '</div>' : '<div class="clrank gst">' + escH(clt('guestBadge')) + '</div>') + '</div>' + pick +
+      (si ? '<div class="clmail">' + escH(Cloud.s.em || '') + '</div><div class="clrank">' + escH(clt(rk[1])) + '</div>' : '<div class="clrank gst">' + escH(clt('guestBadge')) + '</div>') + '</div>' + pick +
       '<div class="clsech">' + escH(clt('stHead')) + '</div>';
     if (si) h += '<div id="clStatsBox">' + cloudStatsBody() + '</div><p class="cloudnote ok">✓ ' + escH(clt('saved')) + '</p><button class="pbtn big ghost" id="clOut" type="button">↩ ' + escH(clt('logout')) + '</button>';
     else h += '<div class="clguest"><div class="clsum dim"><div><b>0</b><span>' + escH(clt('plays')) + '</span></div><div><b>0</b><span>' + escH(clt('wins')) + '</span></div><div><b>–</b><span>' + escH(clt('rate')) + '</span></div></div><p class="cloudp">' + escH(clt('stGuest')) + '</p><button class="pbtn big" id="clLogin" data-tab="1" type="button">' + escH(clt('needLogin')) + '</button><p class="cloudnote">' + escH(clt('guestNote')) + '</p></div>';
@@ -24162,22 +24170,46 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     if (t.closest('#clX') || t.closest('#clX2')) { cloudClose(); if (Cloud.fromTab && t.closest('#clX')) cloudTab(); Cloud.fromTab = false; return; }
     if (t.id === 'cloudOv' && !t.classList.contains('page')) { cloudClose(); if (Cloud.fromTab) { Cloud.fromTab = false; cloudTab(); } return; }
     var sw = t.closest('#clSwap'); if (sw) { cloudAuthStep(sw.getAttribute('data-mode')); return; }
+    if (t.closest('#clForgot')) { cloudAuthStep('forgot'); return; }
+    var ey = t.closest('.cleye'); if (ey) { var fi2 = $(ey.getAttribute('data-for')); if (fi2) { var show = fi2.type === 'password'; fi2.type = show ? 'text' : 'password'; ey.innerHTML = show ? CL_EYE_OFF : CL_EYE; ey.setAttribute('aria-label', clt(show ? 'hidePw' : 'showPw')); } return; }
     var gb = t.closest('#clGo');
     if (gb) {
-      var mode = gb.getAttribute('data-mode'), em = (($('clEm') || {}).value || '').trim(), pw = ($('clPw') || {}).value || '';
-      var rawId = em; em = cloudMapId(rawId); if (!em) { cloudMsg(clt('badEmail')); return; }
+      var mode = gb.getAttribute('data-mode'), em = (($('clEm') || {}).value || '').trim(), pw = ($('clPw') || {}).value || '', pw2 = ($('clPw2') || {}).value || '';
+      var lb = gb.textContent, busy = function () { gb.disabled = true; gb.textContent = clt('sending'); cloudMsg(''); }, fail = function (m) { gb.disabled = false; gb.textContent = lb; cloudMsg(m); };
+      if (mode === 'forgot') {
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { cloudMsg(clt('badEmail')); return; }
+        busy(); var rd = cloudRedirect();
+        Cloud.call('/auth/v1/recover' + (rd ? '?redirect_to=' + encodeURIComponent(rd) : ''), { email: em }).then(function (r) {
+          if (r.ok) { gb.disabled = false; gb.textContent = lb; cloudMsg(clt('linkSent'), true); return; }
+          if (r.status === 429 || (r.j && /rate/i.test(r.j.error_code || ''))) fail(clt('rate')); else fail(clt('mailFail') + ' (' + cloudDiag(r) + ')');
+        }).catch(function () { fail(clt('netErr')); });
+        return;
+      }
+      if (mode === 'reset') {
+        if (pw.length < 6) { cloudMsg(clt('badPass')); return; }
+        if (pw !== pw2) { cloudMsg(clt('mismatch')); return; }
+        busy();
+        Cloud.tok().then(function (at) { return Cloud.call('/auth/v1/user', { password: pw }, at, 'PUT'); }).then(function (r) {
+          if (r.ok) { cloudClose(); toast(clt('pwSaved')); cloudRender(); Cloud.sync().then(cloudRender); return; }
+          fail(r.j && r.j.error_code === 'same_password' ? clt('badPass') : cloudDiag(r));
+        }).catch(function () { fail(clt('netErr')); });
+        return;
+      }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { cloudMsg(clt('badEmail')); return; }
       if (pw.length < 6) { cloudMsg(clt('badPass')); return; }
-      gb.disabled = true; var lb = gb.textContent; gb.textContent = clt('sending'); cloudMsg('');
-      var fail = function (m) { gb.disabled = false; gb.textContent = lb; cloudMsg(m); };
+      if (mode === 'create' && pw !== pw2) { cloudMsg(clt('mismatch')); return; }
+      busy();
       (mode === 'create' ? Cloud.signup(em, pw) : Cloud.login(em, pw)).then(function (r) {
-        if (r.ok && Cloud.s) { if (mode === 'create' && rawId.indexOf('@') < 0) { try { Online.setNick(String(rawId).trim().slice(0, 12)); } catch (e) {} } cloudClose(); toast(clt('welcome')); cloudRender(); var ft = Cloud.fromTab; Cloud.fromTab = false; if (ft) cloudTab(); Cloud.sync().then(function () { cloudRender(); if (ft && $('cloudOv')) cloudTab(); }); return; }
+        if (r.ok && Cloud.s) { cloudClose(); toast(clt('welcome')); cloudRender(); var ft = Cloud.fromTab; Cloud.fromTab = false; if (ft) cloudTab(); Cloud.sync().then(function () { cloudRender(); if (ft && $('cloudOv')) cloudTab(); }); return; }
         if (r.ok && mode === 'create') { fail(clt('needConfirm')); return; }
         var m = r.j && (r.j.msg || r.j.error_description || r.j.message || ''), code = r.j && r.j.error_code;
         if (r.status === 429 || code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit') fail(clt('rate'));
+        else if (code === 'email_not_confirmed' || /not confirmed/i.test(m || '')) fail(clt('notConfirmed'));
         else if (code === 'user_already_exists' || /already/i.test(m || '')) fail(clt('exists'));
         else if (code === 'weak_password') fail(clt('badPass'));
-        else if (r.status === 400 || r.status === 422) fail(mode === 'login' ? clt('wrongLogin') : (m || clt('netErr')));
-        else fail(clt('netErr'));
+        else if (code === 'invalid_credentials' || /invalid login/i.test(m || '')) fail(clt('wrongLogin'));
+        else if (r.status === 400 || r.status === 422) fail((mode === 'login' ? clt('wrongLogin') : (m || clt('netErr'))) + ' (' + cloudDiag(r) + ')');
+        else fail(clt('netErr') + ' (' + cloudDiag(r) + ')');
       }).catch(function () { fail(clt('netErr')); });
     }
   });
@@ -24190,6 +24222,17 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     window.addEventListener('pageshow', upd); window.addEventListener('focus', upd); window.addEventListener('storage', upd);
     document.addEventListener('visibilitychange', upd);
     var tb = document.querySelector('.tab[data-tab="acct"]'); if (tb && window.MutationObserver) new MutationObserver(function () { var p = tb.querySelector('.tpill'); if (p && !p.querySelector('.tem')) upd(); }).observe(tb, { childList: true, subtree: true });
+  })();
+
+  (function () {
+    function run() {
+      var h = ''; try { h = location.hash || ''; } catch (e) {} if (h.length < 3 || !/(type=recovery|error_code=)/.test(h)) return;
+      var q = {}; h.replace(/^#/, '').split('&').forEach(function (p) { var kv = p.split('='); q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); });
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (q.error_code || q.error) { toast(clt('linkExpired')); return; }
+      if (q.type === 'recovery' && q.access_token) { Cloud.setSess({ access_token: q.access_token, refresh_token: q.refresh_token, expires_in: parseInt(q.expires_in, 10) || 3600 }); cloudAuthStep('reset'); cloudRender(); Cloud.call('/auth/v1/user', null, q.access_token, 'GET').then(function (r) { if (r.ok && r.j && r.j.email) { Cloud.s.em = r.j.email; Cloud.persist(); cloudRender(); } }).catch(function () {}); }
+    }
+    setTimeout(run, 500);
   })();
 
   /* ---------- Kayıp Top ---------- */
