@@ -4351,6 +4351,25 @@ html.pg-on .device, html.pg-on .stage { background: transparent; border-color: t
 .clst-tabs { display: flex; gap: 6px; padding: 4px; margin: 2px 0 12px; border-radius: 14px; background: rgba(128,128,160,.14); position: sticky; top: 0; z-index: 3; backdrop-filter: blur(8px); }
 .clst-tab { flex: 1; border: 0; background: transparent; color: inherit; font: 800 12.5px/1 var(--font-display); padding: 10px 4px; border-radius: 11px; cursor: pointer; opacity: .75; transition: background .15s, opacity .15s; }
 .clst-tab.on { background: linear-gradient(135deg, #FFD25A, #F2A81B); color: #3A2200; opacity: 1; box-shadow: 0 2px 8px rgba(242,168,27,.35); }
+.clst-tabs { overflow-x: auto; scrollbar-width: none; } .clst-tabs::-webkit-scrollbar { display: none; } .clst-tab { flex: 0 0 auto; padding: 10px 13px; }
+.clqs { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.clq { padding: 12px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.clq.can { border-color: rgba(255,210,90,.7); background: linear-gradient(135deg, rgba(255,210,90,.16), transparent); } .clq.done { opacity: .7; border-color: rgba(80,200,140,.4); }
+.clqh { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .clqh b { font: 800 14px/1.2 var(--font-display); } .clqx { font: 800 12px/1 var(--font-display); color: #C98A00; background: rgba(255,210,90,.22); padding: 4px 8px; border-radius: 99px; }
+.clqf { display: flex; justify-content: space-between; align-items: center; } .clqf small, .clqs2 { font: 600 11px/1.2 var(--font-display); opacity: .7; } .clqd { font: 800 12px/1 var(--font-display); color: #1E9D6B; }
+.clqb { border: 0; border-radius: 11px; padding: 9px 14px; font: 800 12.5px/1 var(--font-display); background: linear-gradient(135deg, #FFD25A, #F2A81B); color: #3A2200; cursor: pointer; } .clqb:disabled { background: rgba(128,128,160,.25); color: inherit; opacity: .55; cursor: default; }
+.clfil { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; } .clpills { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: rgba(128,128,160,.14); }
+.clpill { border: 0; background: transparent; color: inherit; font: 800 12px/1 var(--font-display); padding: 9px 11px; border-radius: 9px; cursor: pointer; opacity: .75; } .clpill.on { background: var(--surface); opacity: 1; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.cllbsel { flex: 1; min-width: 120px; margin: 0 !important; padding: 9px 10px !important; font-size: 13px !important; }
+.cllb { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; } .cllr { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 13px; border: 1px solid var(--line); } .cllr.me { border-color: rgba(255,210,90,.8); background: rgba(255,210,90,.14); }
+.cllk { flex: 0 0 26px; text-align: center; font: 800 14px/1 var(--font-display); } .cllav { flex: 0 0 30px; height: 30px; border-radius: 50%; background: rgba(128,128,160,.2); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.clln { flex: 1; min-width: 0; font: 800 13.5px/1.2 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .clln i { font: 700 10px/1 var(--font-display); color: #C98A00; margin-left: 4px; font-style: normal; }
+.clls { display: flex; flex-direction: column; align-items: flex-end; } .clls b { font: 800 13px/1.2 var(--font-display); } .clls small { font: 600 10.5px/1.2 var(--font-display); opacity: .65; }
+.cltr { display: flex; flex-direction: column; gap: 4px; padding: 12px; margin-bottom: 10px; border-radius: 16px; background: linear-gradient(135deg, rgba(120,90,255,.18), rgba(255,210,90,.14)); border: 1px solid rgba(255,210,90,.4); }
+.cltr b { font: 800 16px/1.2 var(--font-display); } .cltr span { font: 800 12px/1.2 var(--font-display); color: #C98A00; } .cltr small { font: 600 11px/1.3 var(--font-display); opacity: .75; } .cltr .pz { opacity: 1; }
+.cltrc { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; margin-bottom: 10px; border-radius: 14px; border: 1px solid rgba(80,200,140,.5); background: rgba(80,200,140,.12); font: 700 12.5px/1.2 var(--font-display); }
+.pbtn.danger { background: #D8344A !important; color: #fff !important; } .pbtn.danger:disabled { opacity: .4; }
+.dangerlink { display: block; margin: 14px auto 6px; color: #D8344A !important; opacity: .85; font-size: 12.5px; }
 .cllv { display: flex; gap: 12px; align-items: center; padding: 12px; margin: 4px 0 12px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,210,90,.18), rgba(255,160,60,.08)); border: 1px solid rgba(255,210,90,.35); }
 .cllvb { flex: 0 0 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #FFD25A, #F2A81B); color: #3A2200; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(242,168,27,.4); }
 .cllvb span { font: 800 9px/1 var(--font-display); letter-spacing: .5px; text-transform: uppercase; } .cllvb b { font: 900 24px/1 var(--font-display); }
@@ -4365,6 +4384,8 @@ html.pg-on .device, html.pg-on .stage { background: transparent; border-color: t
 .clhr.w { background: rgba(80,200,140,.1); border-color: rgba(80,200,140,.35); }
 .clhm { flex: 0 0 22px; text-align: center; font-size: 16px; } .clhn { flex: 1; min-width: 0; font: 800 13px/1.2 var(--font-display); display: flex; flex-direction: column; }
 .clhn small, .clhs small { font: 600 10.5px/1.2 var(--font-display); opacity: .65; } .clhs { display: flex; flex-direction: column; align-items: flex-end; } .clhs b { font: 800 12px/1.2 var(--font-display); }
+.tabbar .tab { white-space: nowrap; letter-spacing: -.1px; }
+.tabbar .tab > span:last-child { font-size: 12px; }
 .cloudcard h3 { margin: 0 34px 8px 0; font: 800 20px/1.2 var(--font-display); }
 .cloudp { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 .cloudx { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 12px; border: 0; background: var(--surface-2); color: var(--fg); font-size: 20px; line-height: 1; cursor: pointer; }
@@ -6234,6 +6255,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     <button class="tab" type="button" data-tab="home" aria-current="page"><span class="tpill"><span data-icon="home"></span></span><span data-i18n="tabHome"></span></button>
     <button class="tab" type="button" data-tab="chat"><span class="tpill"><span data-icon="chat"></span></span><span data-i18n="tabChat"></span></button>
     <button class="tab" type="button" data-tab="rooms"><span class="tpill"><span data-icon="users"></span></span><span data-i18n="tabRooms"></span></button>
+    <button class="tab" type="button" data-tab="quests"><span class="tpill"><span data-icon="trophy"></span></span><span data-i18n="tabQ"></span></button>
     <button class="tab" type="button" data-tab="acct"><span class="tpill"><span data-icon="user"></span></span><span data-i18n="tabAcct"></span></button>
   </div>
 </nav>
@@ -6306,6 +6328,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       tabRooms: 'Odalar',
       tabChat: 'Sohbet',
       tabAcct: 'Hesap',
+      tabQ: 'Görevler',
       chatTitle: 'Sohbet', chatWarnAria: 'Uyarı', chatSub: 'Sohbet herkese açıktır: nazik ol, kişisel bilgi paylaşma.',
       chatPh: 'Bir şey yaz…', chatSend: 'Gönder', chatShareBtn: 'Odamı paylaş', chatNoRoom: 'Önce bir oda kur ya da bir odaya gir', chatShared: 'Odan sohbette paylaşıldı',
       chatLockPh: 'Yazmak için giriş yapmalısın', chatNeedLogin: 'Sohbette yazmak için giriş yapmalısın. Hesap sekmesinden giriş yapabilirsin.', roomNeedLogin: 'Oda kurmak için giriş yapmalısın. Hesap sekmesinden giriş yapabilirsin.', shareNeedLogin: 'Odayı paylaşmak için giriş yapmalısın. Hesap sekmesinden giriş yapabilirsin.', shareLocked: '🔒 Oda kilitli, sohbette paylaşılamaz. Paylaşmak için önce kilidi aç.', chatLockedNote: 'Kilitli odalar sohbette paylaşılamaz. Paylaşmak için kilidi aç.',
@@ -7260,6 +7283,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       tabRooms: 'Rooms',
       tabChat: 'Chat',
       tabAcct: 'Account',
+      tabQ: 'Quests',
       chatTitle: 'Chat', chatWarnAria: 'Notice', chatSub: 'Chat is public: be kind and never share personal info.',
       chatPh: 'Write something…', chatSend: 'Send', chatShareBtn: 'Share my room', chatNoRoom: 'Create or join a room first', chatShared: 'Your room was shared in chat',
       chatLockPh: 'Sign in to write', chatNeedLogin: 'You need to sign in to write in chat. Use the Account tab.', roomNeedLogin: 'You need to sign in to create a room. Use the Account tab.', shareNeedLogin: 'You need to sign in to share a room. Use the Account tab.', shareLocked: '🔒 This room is locked and cannot be shared in chat. Remove the lock first to share it.', chatLockedNote: 'Locked rooms cannot be shared in chat. Remove the lock to share.',
@@ -25385,14 +25409,14 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   var CLTX = {
     tr: {
       showPw: 'Şifreyi göster', hidePw: 'Şifreyi gizle', forgot: 'Şifremi unuttum', forgotTitle: 'Şifremi unuttum', forgotIntro: 'Hesabını açarken kullandığın e-postayı yaz, sıfırlama bağlantısı gönderelim.', sendLink: 'Bağlantı gönder', linkSent: 'Sıfırlama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.', backLogin: 'Girişe dön', pass2: 'Şifreyi tekrar yaz', mismatch: 'Şifreler aynı değil.', resetTitle: 'Yeni şifre belirle', resetIntro: 'Yeni şifreni iki kez yaz.', saveBtn: 'Şifreyi kaydet', pwSaved: 'Şifren güncellendi', notConfirmed: 'Bu hesabın e-postası onaylanmamış görünüyor. Supabase panelinde Authentication → Users bölümünden bu kullanıcıyı silip yeniden kayıt ol.', linkExpired: 'Bağlantının süresi dolmuş ya da geçersiz. Yeniden iste.', mailFail: 'Mail gönderilemedi', errCode: 'Hata kodu',
-      acct: 'HESAP', lvl: 'Seviye', xpWord: 'XP', toNext: 'sonraki seviyeye {n} XP', maxLvl: 'Maksimum', bdgHead: 'Rozetler', hisHead: 'Son maçlar', hisEmpty: 'Henüz kayıtlı maç yok.', won: 'Kazandın', lost: 'Kaybettin', newBdg: 'Yeni rozet: {n}', lvUp: 'Seviye atladın! Sv {n}', bdgCnt: '{a}/{b} rozet', pts: 'puan', xpNote: 'XP: her maç 20, her galibiyet +30', tSum: 'Özet', tGames: 'Oyunlar', tBdg: 'Rozetler', tHis: 'Geçmiş', login: 'E-posta ile giriş', loginSub: 'İstatistiklerin hesabında saklansın', signed: 'Giriş yapıldı', myStats: 'İstatistiklerim', myStatsSub: 'Oyun oyun kazanma sayıların', logout: 'Çıkış yap',
+      acct: 'HESAP', lvl: 'Seviye', xpWord: 'XP', toNext: 'sonraki seviyeye {n} XP', maxLvl: 'Maksimum', bdgHead: 'Rozetler', hisHead: 'Son maçlar', hisEmpty: 'Henüz kayıtlı maç yok.', won: 'Kazandın', lost: 'Kaybettin', newBdg: 'Yeni rozet: {n}', lvUp: 'Seviye atladın! Sv {n}', bdgCnt: '{a}/{b} rozet', pts: 'puan', xpNote: 'XP: her maç 20, her galibiyet +30', tSum: 'Özet', tLb: 'Sıralama', tQ: 'Görevler', tTr: 'Turnuva', lbWeek: 'Bu hafta', lbAll: 'Tüm zamanlar', lbAllG: 'Tüm oyunlar', lbEmpty: 'Henüz sıralama yok. İlk maçı sen oyna!', lbMe: 'Sıran', lbWins: 'gal.', lbErr: 'Sıralama yüklenemedi. Sunucu kurulumu (SQL) yapılmamış olabilir.', loading: 'Yükleniyor…', qTitle: 'Günlük Görevler', qReset: 'Yenilenmesine {t}', qPlay3: '3 maç oyna', qWin1: '1 maç kazan', qGames2: '2 farklı oyun oyna', qAll: 'Hepsini tamamla', qAllD: 'Üç görevin ödülünü de al', qClaim: 'Ödülü al', qDone: 'Alındı ✓', qXp: '+{n} XP', qGot: '+{n} XP kazandın!', qErr: 'Ödül alınamadı. Sunucu kurulumu (SQL) yapılmamış olabilir.', qNeedLog: 'Önce görevi tamamla.', trTitle: 'Haftalık Turnuva', trEnds: 'Bitişine {t}', trRule: 'Puan: galibiyet 3, her maç 1. Pazartesi-Pazar (Türkiye saati).', trPrize: 'Ödüller: 🥇 300 · 🥈 200 · 🥉 100 XP · katılım 30 XP', trPts: 'puan', trEmpty: 'Bu hafta henüz maç yok. Oyna, sıraya gir!', trLast: 'Geçen haftanın ödülü: {r}. sıra', trClaim: 'Geçen haftanın ödülünü al', trDay: 'g', trHr: 'sa', trMin: 'dk', delRow: 'Hesabı sil', delTitle: 'Hesabını sil', delText: 'Hesabın, istatistiklerin, seviyen, rozetlerin ve maç geçmişin kalıcı olarak silinir. Bu işlem geri alınamaz.', delType: 'Onaylamak için SİL yaz', delWord: 'SİL', delGo: 'Hesabımı kalıcı olarak sil', delOk: 'Hesabın silindi.', delErr: 'Hesap silinemedi. Sunucu kurulumu (SQL) yapılmamış olabilir.', cancel: 'Vazgeç', tGames: 'Oyunlar', tBdg: 'Rozetler', tHis: 'Geçmiş', login: 'E-posta ile giriş', loginSub: 'İstatistiklerin hesabında saklansın', signed: 'Giriş yapıldı', myStats: 'İstatistiklerim', myStatsSub: 'Oyun oyun kazanma sayıların', logout: 'Çıkış yap',
       title: 'Giriş yap', title2: 'Hesap oluştur', intro: 'E-posta ve şifrenle giriş yap. Hesabın yoksa “Hesap oluştur”a dokun.', intro2: 'Bir e-posta ve şifre seç. İstatistiklerin bu hesapta saklanır.', email: 'E-posta adresin', pass: 'Şifre (en az 6 karakter)', send: 'Giriş yap', sending: 'Bekle…', create: 'Hesap oluştur', toCreate: 'Hesabın yok mu? Hesap oluştur', toLogin: 'Zaten hesabın var mı? Giriş yap', badPass: 'Şifre en az 6 karakter olmalı.', wrongLogin: 'E-posta ya da şifre yanlış.', exists: 'Bu e-posta ile zaten hesap var, giriş yapmayı dene.', needConfirm: 'Hesap açıldı ama e-posta onayı gerekiyor. Supabase’te “Confirm email” kapalı olmalı.',
       note: 'E-postan yalnızca giriş ve istatistiklerin için kullanılır.', badEmail: 'Geçerli bir e-posta yaz.', badCode: 'Kod yanlış ya da süresi dolmuş.', netErr: 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.', rate: 'Çok sık denendi, biraz bekleyip tekrar dene.', sent: 'Kod gönderildi.', welcome: 'Giriş yapıldı', bye: 'Çıkış yapıldı',
       needSign: '🔒 Fotoğraf yüklemek için giriş yapmanız gerekiyor.', avUpIn: '📷 Galeriden fotoğraf yükle. Odadaki oyuncular emojini görür.', avUpOut: '🔒 Fotoğraf yüklemek için giriş yapmanız gerekiyor.', pgTitle: 'Profil', guestBadge: 'Misafir', pickTitle: 'Avatar seç', photoBtn: '📷 Galeriden fotoğraf seç', photoLock: '🔒 Fotoğraf eklemek için giriş yap', stGuest: 'Giriş yaparsan oynadığın maçlar, galibiyetlerin ve en iyi skorların burada görünür ve hesabında kaydedilir.', needLogin: 'Giriş yap / Hesap oluştur', stHead: 'İstatistikler', wTitle: 'Hoş geldin!', wText: 'Giriş yaparsan oyun istatistiklerin hesabında saklanır.', perk1: 'Maç, galibiyet ve en iyi skorların kaydedilir', perk2: 'Uygulama güncellense ya da telefon değişse bile kaybolmaz', perk3: 'Profil fotoğrafı ve takma ad ekleyebilirsin', loginBtn: 'Giriş yap / Hesap oluştur', guest: 'Misafir olarak devam et', guestNote: 'Misafirken de oynayabilirsin ama istatistikler kaydedilmez.', saved: 'İstatistiklerin bu hesaba kaydediliyor', nickLbl: 'Takma ad', nickSave: 'Kaydet', nickShort: 'En az 2 karakter yaz.', nickOk: 'Takma ad güncellendi', avOk: 'Fotoğraf güncellendi', badImg: 'Bu fotoğraf açılamadı, başka bir tane dene.', avDel: 'Fotoğrafı kaldır', avDeleted: 'Fotoğraf kaldırıldı', r1: 'Çaylak', r2: 'Oyuncu', r3: 'Usta', r4: 'Şampiyon', r5: 'Efsane', games: 'Oyun', fav: 'En çok oynanan', bestRate: 'En iyi oran', matchWord: 'maç', winWord: 'galibiyet', stTitle: 'İstatistiklerim', stEmpty: 'Henüz kayıtlı maç yok. Odada ya da bot maçında oynadıkça burada görünür.', plays: 'Maç', wins: 'Galibiyet', best: 'En iyi', rate: 'Kazanma', stNote: 'Tek başına deneme oyunları sayılmaz, sadece maçlar sayılır.', close: 'Kapat', total: 'Toplam', loading: 'Yükleniyor…'
     },
     en: {
       showPw: 'Show password', hidePw: 'Hide password', forgot: 'Forgot password', forgotTitle: 'Forgot password', forgotIntro: 'Type the email you signed up with and we will send a reset link.', sendLink: 'Send link', linkSent: 'Reset link sent. Check your inbox and spam folder.', backLogin: 'Back to sign in', pass2: 'Repeat password', mismatch: 'Passwords do not match.', resetTitle: 'Set a new password', resetIntro: 'Type your new password twice.', saveBtn: 'Save password', pwSaved: 'Password updated', notConfirmed: 'This account looks unconfirmed. In the Supabase dashboard go to Authentication → Users, delete this user and sign up again.', linkExpired: 'The link has expired or is invalid. Request a new one.', mailFail: 'Could not send mail', errCode: 'Error code',
-      acct: 'ACCOUNT', lvl: 'Level', xpWord: 'XP', toNext: '{n} XP to next level', maxLvl: 'Max', bdgHead: 'Badges', hisHead: 'Recent matches', hisEmpty: 'No recorded matches yet.', won: 'Won', lost: 'Lost', newBdg: 'New badge: {n}', lvUp: 'Level up! Lv {n}', bdgCnt: '{a}/{b} badges', pts: 'pts', xpNote: 'XP: 20 per match, +30 per win', tSum: 'Summary', tGames: 'Games', tBdg: 'Badges', tHis: 'History', login: 'Sign in with email', loginSub: 'Keep your stats in your account', signed: 'Signed in', myStats: 'My stats', myStatsSub: 'Your wins in every game', logout: 'Sign out',
+      acct: 'ACCOUNT', lvl: 'Level', xpWord: 'XP', toNext: '{n} XP to next level', maxLvl: 'Max', bdgHead: 'Badges', hisHead: 'Recent matches', hisEmpty: 'No recorded matches yet.', won: 'Won', lost: 'Lost', newBdg: 'New badge: {n}', lvUp: 'Level up! Lv {n}', bdgCnt: '{a}/{b} badges', pts: 'pts', xpNote: 'XP: 20 per match, +30 per win', tSum: 'Summary', tLb: 'Ranking', tQ: 'Quests', tTr: 'Cup', lbWeek: 'This week', lbAll: 'All time', lbAllG: 'All games', lbEmpty: 'No ranking yet. Play the first match!', lbMe: 'You', lbWins: 'wins', lbErr: 'Could not load the ranking. The server setup (SQL) may be missing.', loading: 'Loading…', qTitle: 'Daily Quests', qReset: 'Resets in {t}', qPlay3: 'Play 3 matches', qWin1: 'Win 1 match', qGames2: 'Play 2 different games', qAll: 'Complete all', qAllD: 'Claim all three quest rewards', qClaim: 'Claim', qDone: 'Claimed ✓', qXp: '+{n} XP', qGot: 'You got +{n} XP!', qErr: 'Could not claim. The server setup (SQL) may be missing.', qNeedLog: 'Finish the quest first.', trTitle: 'Weekly Cup', trEnds: 'Ends in {t}', trRule: 'Points: win 3, each match 1. Monday-Sunday (Turkey time).', trPrize: 'Prizes: 🥇 300 · 🥈 200 · 🥉 100 XP · participation 30 XP', trPts: 'pts', trEmpty: 'No matches this week yet. Play and get on the board!', trLast: 'Last week reward: rank {r}', trClaim: 'Claim last week reward', trDay: 'd', trHr: 'h', trMin: 'm', delRow: 'Delete account', delTitle: 'Delete your account', delText: 'Your account, stats, level, badges and match history will be permanently deleted. This cannot be undone.', delType: 'Type DELETE to confirm', delWord: 'DELETE', delGo: 'Delete my account permanently', delOk: 'Your account was deleted.', delErr: 'Could not delete the account. The server setup (SQL) may be missing.', cancel: 'Cancel', tGames: 'Games', tBdg: 'Badges', tHis: 'History', login: 'Sign in with email', loginSub: 'Keep your stats in your account', signed: 'Signed in', myStats: 'My stats', myStatsSub: 'Your wins in every game', logout: 'Sign out',
       title: 'Sign in', title2: 'Create account', intro: 'Sign in with your email and password. No account yet? Tap “Create account”.', intro2: 'Pick an email and password. Your stats are saved in this account.', email: 'Your email address', pass: 'Password (min 6 characters)', send: 'Sign in', sending: 'Please wait…', create: 'Create account', toCreate: 'No account? Create one', toLogin: 'Already have an account? Sign in', badPass: 'Password must be at least 6 characters.', wrongLogin: 'Wrong email or password.', exists: 'An account with this email already exists, try signing in.', needConfirm: 'Account created but email confirmation is required. “Confirm email” must be off in Supabase.',
       note: 'Your email is only used for signing in and your stats.', badEmail: 'Enter a valid email.', badCode: 'The code is wrong or has expired.', netErr: 'Could not connect. Check your internet and try again.', rate: 'Too many tries, wait a bit and try again.', sent: 'Code sent.', welcome: 'Signed in', bye: 'Signed out',
       needSign: '🔒 You need to sign in to upload a photo.', avUpIn: '📷 Upload a photo from your gallery. Players in rooms see your emoji.', avUpOut: '🔒 You need to sign in to upload a photo.', pgTitle: 'Profile', guestBadge: 'Guest', pickTitle: 'Pick an avatar', photoBtn: '📷 Choose photo from gallery', photoLock: '🔒 Sign in to add a photo', stGuest: 'Sign in and your matches, wins and best scores show up here and are saved to your account.', needLogin: 'Sign in / Create account', stHead: 'Stats', wTitle: 'Welcome!', wText: 'Sign in and your game stats are saved in your account.', perk1: 'Matches, wins and best scores are saved', perk2: 'They survive app updates and switching phones', perk3: 'Add a profile photo and a nickname', loginBtn: 'Sign in / Create account', guest: 'Continue as guest', guestNote: 'You can play as a guest, but stats are not saved.', saved: 'Your stats are being saved to this account', nickLbl: 'Nickname', nickSave: 'Save', nickShort: 'Type at least 2 characters.', nickOk: 'Nickname updated', avOk: 'Photo updated', badImg: 'This photo could not be opened, try another.', avDel: 'Remove photo', avDeleted: 'Photo removed', r1: 'Rookie', r2: 'Player', r3: 'Master', r4: 'Champion', r5: 'Legend', games: 'Games', fav: 'Most played', bestRate: 'Best rate', matchWord: 'played', winWord: 'wins', stTitle: 'My stats', stEmpty: 'No matches recorded yet. They show up here as you play in rooms or bot matches.', plays: 'Played', wins: 'Wins', best: 'Best', rate: 'Win rate', stNote: 'Solo practice games do not count, only matches do.', close: 'Close', total: 'Total', loading: 'Loading…'
@@ -25405,10 +25429,10 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       try { this.s = JSON.parse(Prefs.get('zihin.sb') || 'null'); } catch (e) { this.s = null; }
       try { this.q = JSON.parse(Prefs.get('zihin.sbq') || '[]'); } catch (e) { this.q = []; }
       try { this.stats = JSON.parse(Prefs.get('zihin.sbs') || 'null'); } catch (e) { this.stats = null; }
-      try { this.h = JSON.parse(Prefs.get('zihin.sbh') || '[]'); } catch (e) { this.h = []; } if (!Array.isArray(this.h)) this.h = [];
+      try { this.h = JSON.parse(Prefs.get('zihin.sbh') || '[]'); } catch (e) { this.h = []; } try { this.bonus = JSON.parse(Prefs.get('zihin.sbb') || '[]'); } catch (e) { this.bonus = []; } if (!Array.isArray(this.bonus)) this.bonus = []; if (!Array.isArray(this.h)) this.h = [];
       if (!this.s || !this.s.rt) this.s = null;
     },
-    persist: function () { try { Prefs.set('zihin.sb', this.s ? JSON.stringify(this.s) : ''); Prefs.set('zihin.sbq', JSON.stringify(this.q.slice(-300))); Prefs.set('zihin.sbs', this.stats ? JSON.stringify(this.stats) : ''); Prefs.set('zihin.sbh', JSON.stringify((this.h || []).slice(0, 40))); } catch (e) {} },
+    persist: function () { try { Prefs.set('zihin.sb', this.s ? JSON.stringify(this.s) : ''); Prefs.set('zihin.sbq', JSON.stringify(this.q.slice(-300))); Prefs.set('zihin.sbs', this.stats ? JSON.stringify(this.stats) : ''); Prefs.set('zihin.sbh', JSON.stringify((this.h || []).slice(0, 40))); Prefs.set('zihin.sbb', JSON.stringify((this.bonus || []).slice(0, 400))); } catch (e) {} },
     call: function (path, body, auth, method) {
       var h = { apikey: this.key, 'Content-Type': 'application/json' }; h.Authorization = 'Bearer ' + (auth || this.key);
       return fetch(this.url + path, { method: method || 'POST', headers: h, body: body ? JSON.stringify(body) : undefined }).then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { ok: r.ok, status: r.status, j: j === null ? {} : j }; }); });
@@ -25424,7 +25448,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
         Cloud.setSess(r.j); return Cloud.s.at;
       });
     },
-    drop: function () { this.s = null; this.stats = null; this.h = []; this.q = []; this.persist(); try { Prefs.set('zihin.sbav', ''); } catch (e) {} cloudRender(); },
+    drop: function () { this.s = null; this.stats = null; this.h = []; this.bonus = []; this.q = []; this.persist(); try { Prefs.set('zihin.sbav', ''); } catch (e) {} cloudRender(); },
     errMsg: function (r) { if (r.status === 429) return clt('rate'); var m = r.j && (r.j.msg || r.j.error_description || r.j.message); return m ? String(m) : clt('netErr'); },
     login: function (email, pass) { var self = this; this.email = email; return this.call('/auth/v1/token?grant_type=password', { email: email, password: pass }).then(function (r) { if (r.ok && r.j.access_token) self.setSess(r.j); return r; }); },
     signup: function (email, pass) { var self = this; this.email = email; return this.call('/auth/v1/signup', { email: email, password: pass }).then(function (r) { if (r.ok && r.j.access_token) self.setSess(r.j); return r; }); },
@@ -25439,6 +25463,11 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
           if (r.ok && Array.isArray(r.j) && r.j.length) { self.h = r.j.map(function (x) { return { g: x.game_id, w: x.won ? 1 : 0, s: x.score | 0, t: Date.parse(x.played_at) || 0 }; }); self.persist(); }
           return r0;
         }).catch(function () { return r0; });
+      }).then(function (r1) {
+        return self.tok().then(function (at) { return self.call('/rest/v1/xp_bonus?select=kind,ref,xp&order=created_at.desc&limit=400', null, at, 'GET'); }).then(function (r) {
+          if (r.ok && Array.isArray(r.j)) { self.bonus = r.j.map(function (x) { return { k: x.kind, r: x.ref, x: x.xp | 0 }; }); self.persist(); }
+          return r1;
+        }).catch(function () { return r1; });
       }).catch(function () {});
     },
     rec: function (gid, won, score, key) {
@@ -25462,6 +25491,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       }
       return one().catch(function () { self.busy = false; });
     },
+    rpc: function (name, body) { var self = this; return this.tok().then(function (at) { return self.call('/rest/v1/rpc/' + name, body || {}, at); }); },
     out: function () { var at = this.s && this.s.at, self = this; if (at) { try { this.call('/auth/v1/logout', null, at).catch(function () {}); } catch (e) {} } this.drop(); }
   };
   Cloud.init();
@@ -25481,11 +25511,11 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     if (g._h !== h) { g._h = h; g.innerHTML = h; }
     cloudTabAv(); try { if (window.__chatGate) window.__chatGate(); } catch (e) {}
   }
-  var clTabSave = null;
+  var clTabSave = null, clViaQ = false;
   function cloudTabMark(on) {
-    var tabs = document.querySelectorAll('.tab'), ac = document.querySelector('.tab[data-tab="acct"]');
+    var tabs = document.querySelectorAll('.tab'), ac = document.querySelector('.tab[data-tab="' + (clViaQ ? 'quests' : 'acct') + '"]');
     if (on) { if (clTabSave === null) { clTabSave = ''; tabs.forEach(function (t) { if (t.getAttribute('aria-current') === 'page' && t !== ac) clTabSave = t.getAttribute('data-tab'); }); } tabs.forEach(function (t) { if (t === ac) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); }); }
-    else if (clTabSave !== null) { var sv = clTabSave; clTabSave = null; if (ac) ac.removeAttribute('aria-current'); tabs.forEach(function (t) { if (sv && t.getAttribute('data-tab') === sv) t.setAttribute('aria-current', 'page'); }); }
+    else if (clTabSave !== null) { var sv = clTabSave; clTabSave = null; document.querySelectorAll('.tab[data-tab="acct"],.tab[data-tab="quests"]').forEach(function (x) { x.removeAttribute('aria-current'); }); tabs.forEach(function (t) { if (sv && t.getAttribute('data-tab') === sv) t.setAttribute('aria-current', 'page'); }); }
   }
   function cloudClose() { var o = $('cloudOv'); if (o && o.parentNode) o.parentNode.removeChild(o); document.body.classList.remove('clpg'); cloudTabMark(false); }
   function cloudOpen(html, page) {
@@ -25569,7 +25599,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     return T;
   }
   function cloudBadgeIds() { var T = cloudTotX(); return CL_BADGES.filter(function (b) { return b.f(T); }).map(function (b) { return b.id; }); }
-  function cloudXp() { var T = cloudTotX(); return T.P * 20 + T.W * 30; }
+  function cloudXp() { var T = cloudTotX(), bx = 0; (Cloud.bonus || []).forEach(function (b) { bx += b.x | 0; }); return T.P * 20 + T.W * 30 + bx; }
   function cloudLvl(xp) {
     var l = Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2)), lo = 50 * l * (l - 1), hi = 50 * (l + 1) * l;
     return { l: l, xp: xp, lo: lo, hi: hi, pc: Math.max(2, Math.min(100, Math.round((xp - lo) / (hi - lo) * 100))) };
@@ -25594,9 +25624,105 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     }).join('') + '</div>';
   }
   var clStTab = 'sum';
+
+  /* ---- v2: liderlik, gorev, turnuva, hesap silme ---- */
+  var CL_IST = 3 * 3600 * 1000;
+  function cloudDay() { return new Date(Date.now() + CL_IST).toISOString().slice(0, 10); }
+  function cloudWeekStart(off) { var d = new Date(Date.now() + CL_IST), dow = (d.getUTCDay() + 6) % 7; return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow + (off || 0) * 7) - CL_IST; }
+  function cloudDur(ms) { ms = Math.max(0, ms); var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); m = m % 60; return d > 0 ? d + clt('trDay') + ' ' + h + clt('trHr') : h > 0 ? h + clt('trHr') + ' ' + m + clt('trMin') : m + clt('trMin'); }
+  function cloudBonusHas(kind, ref) { return (Cloud.bonus || []).some(function (b) { return b.k === kind && b.r === ref; }); }
+  var CL_QUESTS = [
+    { id: 'play3', k: 'qPlay3', need: 3, xp: 25, v: function (a) { return a.n; } },
+    { id: 'win1', k: 'qWin1', need: 1, xp: 30, v: function (a) { return a.w; } },
+    { id: 'games2', k: 'qGames2', need: 2, xp: 25, v: function (a) { return a.g; } }
+  ];
+  function cloudQuestHtml() {
+    var day = cloudDay(), ds = cloudWeekStart(0), n = 0, w = 0, gs = {}, t0 = Date.parse(day + 'T00:00:00Z') - CL_IST, left = t0 + 86400000 - Date.now();
+    (Cloud.h || []).forEach(function (x) { if (x.t >= t0) { n++; if (x.w) w++; gs[x.g] = 1; } });
+    var a = { n: n, w: w, g: Object.keys(gs).length }, claimed = 0, h = '<div class="clsech">' + escH(clt('qTitle')) + ' · ' + escH(clt('qReset', { t: cloudDur(left) })) + '</div><div class="clqs">';
+    CL_QUESTS.forEach(function (q) {
+      var v = Math.min(q.need, q.v(a)), done = cloudBonusHas('q', day + ':' + q.id), can = v >= q.need && !done; if (done) claimed++;
+      h += '<div class="clq' + (done ? ' done' : can ? ' can' : '') + '"><div class="clqh"><b>' + escH(clt(q.k)) + '</b><span class="clqx">' + escH(clt('qXp', { n: q.xp })) + '</span></div><div class="clbar"><i style="width:' + Math.max(3, Math.round(v / q.need * 100)) + '%"></i></div><div class="clqf"><small>' + v + '/' + q.need + '</small>' + (done ? '<span class="clqd">' + escH(clt('qDone')) + '</span>' : '<button type="button" class="clqb" data-q="' + q.id + '"' + (can ? '' : ' disabled') + '>' + escH(clt('qClaim')) + '</button>') + '</div></div>';
+    });
+    var doneAll = cloudBonusHas('q', day + ':all'), canAll = claimed === 3 && !doneAll;
+    h += '<div class="clq all' + (doneAll ? ' done' : canAll ? ' can' : '') + '"><div class="clqh"><b>🎁 ' + escH(clt('qAll')) + '</b><span class="clqx">' + escH(clt('qXp', { n: 50 })) + '</span></div><small class="clqs2">' + escH(clt('qAllD')) + '</small><div class="clqf"><small>' + claimed + '/3</small>' + (doneAll ? '<span class="clqd">' + escH(clt('qDone')) + '</span>' : '<button type="button" class="clqb" data-q="all"' + (canAll ? '' : ' disabled') + '>' + escH(clt('qClaim')) + '</button>') + '</div></div></div>';
+    return h;
+  }
+  var clLb = { game: '', per: 'week', key: '', rows: null, err: '' }, clTr = { cur: null, last: null, err: '', key: 0, busy: false };
+  function cloudRowsHtml(rows, kind) {
+    return '<div class="cllb">' + rows.map(function (r) {
+      var md = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank, em = r.em || String(r.nick || '?').charAt(0).toUpperCase();
+      return '<div class="cllr' + (r.me ? ' me' : '') + '"><span class="cllk">' + md + '</span><span class="cllav">' + escH(em) + '</span><span class="clln">' + escH(r.nick) + (r.me ? ' <i>' + escH(clt('lbMe')) + '</i>' : '') + '</span><span class="clls"><b>' + (kind === 'tr' ? r.pts + ' ' + escH(clt('trPts')) : r.wins + ' ' + escH(clt('lbWins'))) + '</b><small>' + (kind === 'tr' ? r.wins + '/' + r.plays : (clLb.game ? r.best : r.plays)) + '</small></span></div>';
+    }).join('') + '</div>';
+  }
+  function cloudLbHtml() {
+    var names = []; try { roomGameList().forEach(function (x) { names.push([x.g.id, I18N.t(x.g.name)]); }); } catch (e) {}
+    var h = '<div class="clfil"><div class="clpills"><button type="button" class="clpill' + (clLb.per === 'week' ? ' on' : '') + '" data-per="week">' + escH(clt('lbWeek')) + '</button><button type="button" class="clpill' + (clLb.per === 'all' ? ' on' : '') + '" data-per="all">' + escH(clt('lbAll')) + '</button></div><select class="cloudin cllbsel" id="clLbGame"><option value="">' + escH(clt('lbAllG')) + '</option>' + names.map(function (n) { return '<option value="' + escH(n[0]) + '"' + (clLb.game === n[0] ? ' selected' : '') + '>' + escH(n[1]) + '</option>'; }).join('') + '</select></div>';
+    if (clLb.err) return h + '<p class="cloudp">' + escH(clt('lbErr')) + '</p>';
+    if (!clLb.rows) return h + '<p class="cloudp">' + escH(clt('loading')) + '</p>';
+    if (!clLb.rows.length) return h + '<p class="cloudp">' + escH(clt('lbEmpty')) + '</p>';
+    return h + cloudRowsHtml(clLb.rows, 'lb');
+  }
+  function cloudLbLoad() {
+    var key = clLb.per + '|' + clLb.game; if (clLb.key === key) return; clLb.key = key; clLb.rows = null; clLb.err = '';
+    Cloud.rpc('lb_top', { p_game: clLb.game || null, p_period: clLb.per }).then(function (r) {
+      if (clLb.key !== key) return;
+      if (r.ok && Array.isArray(r.j)) clLb.rows = r.j.map(function (x) { return { rank: x.o_rank, nick: x.o_nick, em: x.o_em, wins: x.o_wins, plays: x.o_plays, best: x.o_best, me: !!x.o_me }; }); else clLb.err = '1';
+      cloudTabRefreshIf('lb');
+    }).catch(function () { if (clLb.key === key) { clLb.err = '1'; cloudTabRefreshIf('lb'); } });
+  }
+  function cloudTrHtml() {
+    var end = cloudWeekStart(1), h = '<div class="cltr"><b>🏆 ' + escH(clt('trTitle')) + '</b><span>' + escH(clt('trEnds', { t: cloudDur(end - Date.now()) })) + '</span><small>' + escH(clt('trRule')) + '</small><small class="pz">' + escH(clt('trPrize')) + '</small></div>';
+    var lw = clTr.last && clTr.last.filter(function (r) { return r.me; })[0], ref = new Date(cloudWeekStart(-1) + CL_IST).toISOString().slice(0, 10);
+    if (lw && !cloudBonusHas('t', ref)) h += '<div class="cltrc"><span>' + escH(clt('trLast', { r: lw.rank })) + '</span><button type="button" class="clqb" id="clTrClaim">' + escH(clt('trClaim')) + '</button></div>';
+    if (clTr.err) return h + '<p class="cloudp">' + escH(clt('lbErr')) + '</p>';
+    if (!clTr.cur) return h + '<p class="cloudp">' + escH(clt('loading')) + '</p>';
+    if (!clTr.cur.length) return h + '<p class="cloudp">' + escH(clt('trEmpty')) + '</p>';
+    return h + cloudRowsHtml(clTr.cur, 'tr');
+  }
+  function cloudTrLoad() {
+    if (clTr.busy) return; clTr.busy = true; clTr.err = '';
+    function map(j) { return j.map(function (x) { return { rank: x.o_rank, nick: x.o_nick, em: x.o_em, pts: x.o_points, wins: x.o_wins, plays: x.o_plays, me: !!x.o_me }; }); }
+    Cloud.rpc('tourney_board', { p_last: false }).then(function (r) { if (r.ok && Array.isArray(r.j)) clTr.cur = map(r.j); else clTr.err = '1'; return Cloud.rpc('tourney_board', { p_last: true }); }).then(function (r) { if (r.ok && Array.isArray(r.j)) clTr.last = map(r.j); }).catch(function () { clTr.err = '1'; }).then(function () { clTr.busy = false; cloudTabRefreshIf('tour'); });
+  }
+  function cloudTabRefreshIf(t) { if (clStTab === t && $('clStatsBox') && $('cloudOv')) cloudStatsRefresh(); }
+  function cloudTabLoad() { if (clStTab === 'lb') cloudLbLoad(); else if (clStTab === 'tour' && !clTr.cur && !clTr.busy) cloudTrLoad(); }
+  function cloudStatsRefresh() { var b = $('clStatsBox'), sc = b && b.closest('.cloudcard'), y = sc ? sc.scrollTop : 0; if (b) { b.innerHTML = cloudStatsBody(); if (sc) sc.scrollTop = y; } cloudTabLoad(); }
+  function cloudClaim(fn, body, btn) {
+    if (btn) btn.disabled = true;
+    Cloud.rpc(fn, body).then(function (r) {
+      if (r.ok) { var xp = typeof r.j === 'number' ? r.j : 0; toast('🎁 ' + clt('qGot', { n: xp })); try { Sound.play('fanfare'); } catch (e) {} return Cloud.load().then(function () { if (fn === 'claim_tournament') { clTr.cur = null; } cloudStatsRefresh(); }); }
+      var m = r.j && (r.j.message || ''); toast(/notyet/.test(m) ? clt('qNeedLog') : clt('qErr')); if (btn) btn.disabled = false;
+    }).catch(function () { toast(clt('qErr')); if (btn) btn.disabled = false; });
+  }
+  function cloudDelOpen() {
+    cloudOpen('<h3>' + escH(clt('delTitle')) + '</h3><p class="cloudp">' + escH(clt('delText')) + '</p><input class="cloudin" id="clDelIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + escH(clt('delType')) + '"><div class="cloudmsg" id="cloudMsg"></div><button class="pbtn big danger" id="clDelGo" type="button" disabled>' + escH(clt('delGo')) + '</button><button class="cloudlink" id="clDelNo" type="button">' + escH(clt('cancel')) + '</button>');
+  }
+  function cloudV2Click(t) {
+    var b;
+    if ((b = t.closest('.clqb[data-q]'))) { if (!b.disabled) cloudClaim('claim_quest', { p_quest: b.getAttribute('data-q') }, b); return true; }
+    if ((b = t.closest('#clTrClaim'))) { cloudClaim('claim_tournament', {}, b); return true; }
+    if ((b = t.closest('.clpill[data-per]'))) { clLb.per = b.getAttribute('data-per'); cloudStatsRefresh(); return true; }
+    if (t.closest('#clDel')) { cloudDelOpen(); return true; }
+    if (t.closest('#clDelNo')) { cloudClose(); cloudTab(); return true; }
+    if ((b = t.closest('#clDelGo'))) {
+      if (b.disabled) return true; b.disabled = true;
+      Cloud.rpc('delete_my_account', {}).then(function (r) {
+        if (r.ok) { var at = Cloud.s && Cloud.s.at; Cloud.drop(); try { ['zihin.sbh', 'zihin.sbb', 'zihin.sbs', 'zihin.sbq'].forEach(function (k) { Prefs.set(k, ''); }); } catch (e) {} cloudClose(); toast(clt('delOk')); cloudRender(); try { cloudTab(); } catch (e) {} }
+        else { cloudMsg(clt('delErr')); b.disabled = false; }
+      }).catch(function () { cloudMsg(clt('delErr')); b.disabled = false; });
+      return true;
+    }
+    return false;
+  }
+  document.addEventListener('input', function (e) { var i = e.target; if (i && i.id === 'clDelIn') { var g = $('clDelGo'); if (g) g.disabled = i.value.trim().toLocaleUpperCase(I18N.lang === 'en' ? 'en' : 'tr') !== clt('delWord'); } });
+  document.addEventListener('change', function (e) { var i = e.target; if (i && i.id === 'clLbGame') { clLb.game = i.value; cloudStatsRefresh(); } });
   function cloudStatsBody() {
-    var b0 = cloudStatsBody0(), ix = b0.indexOf('<div class="clcards">'), sm = ix < 0 ? b0 : b0.slice(0, ix), gm = ix < 0 ? '' : b0.slice(ix), tabs = [['sum', 'tSum'], ['games', 'tGames'], ['bdg', 'tBdg'], ['his', 'tHis']], body;
+    var b0 = cloudStatsBody0(), ix = b0.indexOf('<div class="clcards">'), sm = ix < 0 ? b0 : b0.slice(0, ix), gm = ix < 0 ? '' : b0.slice(ix), tabs = [['sum', 'tSum'], ['quest', 'tQ'], ['tour', 'tTr'], ['lb', 'tLb'], ['games', 'tGames'], ['bdg', 'tBdg'], ['his', 'tHis']], body;
     if (clStTab === 'games') body = gm || ('<p class="cloudp">' + escH(clt('stEmpty')) + '</p>');
+    else if (clStTab === 'quest') body = cloudQuestHtml();
+    else if (clStTab === 'tour') body = cloudTrHtml();
+    else if (clStTab === 'lb') body = cloudLbHtml();
     else if (clStTab === 'bdg') body = cloudBadgesHtml();
     else if (clStTab === 'his') body = cloudHistHtml();
     else body = cloudProfHtml() + sm;
@@ -25626,10 +25752,10 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       '<div id="clNickBox" class="clnickbox"><span class="clnick">' + escH(cloudNick()) + '</span><button class="clpen" id="clNickEdit" type="button" aria-label="' + escH(clt('nickLbl')) + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></button></div>' +
       (si ? '<div class="clmail">' + escH(Cloud.s.em || '') + '</div><div class="clrank">' + escH(clt(rk[1])) + '</div>' : '<div class="clrank gst">' + escH(clt('guestBadge')) + '</div>') + '</div>' + pick +
       '<div class="clsech">' + escH(clt('stHead')) + '</div>';
-    if (si) h += '<div id="clStatsBox">' + cloudStatsBody() + '</div><p class="cloudnote ok">✓ ' + escH(clt('saved')) + '</p><button class="pbtn big ghost" id="clOut" type="button">↩ ' + escH(clt('logout')) + '</button>';
+    if (si) h += '<div id="clStatsBox">' + cloudStatsBody() + '</div><p class="cloudnote ok">✓ ' + escH(clt('saved')) + '</p><button class="pbtn big ghost" id="clOut" type="button">↩ ' + escH(clt('logout')) + '</button><button class="cloudlink dangerlink" id="clDel" type="button">' + escH(clt('delRow')) + '</button>';
     else h += '<div class="clguest"><div class="clsum dim"><div><b>0</b><span>' + escH(clt('plays')) + '</span></div><div><b>0</b><span>' + escH(clt('wins')) + '</span></div><div><b>–</b><span>' + escH(clt('rate')) + '</span></div></div><p class="cloudp">' + escH(clt('stGuest')) + '</p><button class="pbtn big" id="clLogin" data-tab="1" type="button">' + escH(clt('needLogin')) + '</button><p class="cloudnote">' + escH(clt('guestNote')) + '</p></div>';
     var po = cloudOpen(h, true); try { hydrateIcons(po); UI.sync(); } catch (e) {}
-    if (si) Cloud.load().then(function () { var bx = $('clStatsBox'); if (bx && $('cloudOv')) bx.innerHTML = cloudStatsBody(); });
+    if (si) { cloudTabLoad(); Cloud.load().then(function () { if ($('clStatsBox') && $('cloudOv')) cloudStatsRefresh(); }); }
   }
   function cloudAvSync() {
     try { cloudTabAv(); var bt = $('olAvBtn'); if (bt) bt.innerHTML = Online.avBtnHtml(); if (document.querySelector('.cloudov.page')) cloudTab(); } catch (e) {}
@@ -25704,7 +25830,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     if (t.closest('#clNickEdit')) { cloudNickEdit(); return; }
     if (t.closest('#clNickSave')) { cloudNickSave(); return; }
     if (t.closest('#clOut')) { cloudClose(); Cloud.out(); toast(clt('bye')); return; }
-    var cst = t.closest('.clst-tab'); if (cst) { clStTab = cst.getAttribute('data-t') || 'sum'; var cbx = $('clStatsBox'); if (cbx) cbx.innerHTML = cloudStatsBody(); return; } if (t.closest('#clStats')) { cloudClose(); cloudTab(); return; } if (false) { cloudOpen(cloudStatsView()); Cloud.load().then(function () { if ($('cloudOv') && $('clX2')) { cloudOpen(cloudStatsView()); } }); return; }
+    if (cloudV2Click(t)) return; var cst = t.closest('.clst-tab'); if (cst) { clStTab = cst.getAttribute('data-t') || 'sum'; cloudStatsRefresh(); return; } if (t.closest('#clStats')) { cloudClose(); cloudTab(); return; } if (false) { cloudOpen(cloudStatsView()); Cloud.load().then(function () { if ($('cloudOv') && $('clX2')) { cloudOpen(cloudStatsView()); } }); return; }
     if (t.closest('#clX') || t.closest('#clX2')) { cloudClose(); if (Cloud.fromTab && t.closest('#clX')) cloudTab(); Cloud.fromTab = false; return; }
     if (t.id === 'cloudOv' && !t.classList.contains('page') && (!clLastDown || clLastDown === t)) { cloudClose(); if (Cloud.fromTab) { Cloud.fromTab = false; cloudTab(); } return; }
     var sw = t.closest('#clSwap'); if (sw) { cloudAuthStep(sw.getAttribute('data-mode')); return; }
@@ -28796,7 +28922,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     r.addEventListener('click', function () { Theme.set(r.getAttribute('data-theme-mode')); });
   });
   document.querySelectorAll('.tab').forEach(function (t) {
-    t.addEventListener('click', function () { var d = t.getAttribute('data-tab'); cloudClose(); if (d === 'acct') { cloudTab(); return; } Nav.go(d); });
+    t.addEventListener('click', function () { var d = t.getAttribute('data-tab'); cloudClose(); if (d === 'quests') { clViaQ = true; clStTab = 'quest'; cloudTab(); return; } if (d === 'acct') { clViaQ = false; if (clStTab === 'quest') clStTab = 'sum'; cloudTab(); return; } Nav.go(d); });
   });
 
   $('grid').addEventListener('click', function (e) {
