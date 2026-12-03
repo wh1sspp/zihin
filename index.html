@@ -1397,6 +1397,12 @@ html.in-game .bgfx * { animation-play-state: paused; }
 #screenHome .acts .act { min-height: 0; padding: 10px 12px; row-gap: 6px; }
 @media (max-height: 760px) { #screenHome .acts .aic { width: 36px; height: 36px; } }
 /* end-of-game card pinned to the bottom so buttons stay reachable */
+.solofin .soloHero { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 4px; text-align: center; }
+.solofin .endscore b { font-size: 60px; } .solofin .endrate { font-size: 17px; }
+.solofin .mwin.sm { font-size: 15px; color: var(--muted); font-weight: 800; margin: 2px 0 2px; }
+.solofin .soloTopL { font: 800 12px/1 var(--font-display); letter-spacing: .6px; text-transform: uppercase; color: var(--muted); margin: 8px 2px 0; }
+.solofin .soloGap { text-align: center; color: var(--muted); line-height: .7; font-weight: 900; }
+.solofin .mrow .mrk { font-size: 18px; }
 .rescard.endfix { background: transparent; border-color: transparent; box-shadow: none; position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin: 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
 .rescard.endfix .endtotal { grid-column: 1 / -1; }
 .rescard.endfix .pbtn { width: 100%; min-width: 0; padding-left: 8px; padding-right: 8px; }
@@ -4351,7 +4357,7 @@ html.pg-on .device, html.pg-on .stage { background: transparent; border-color: t
 .clst-tabs { display: flex; gap: 6px; padding: 4px; margin: 2px 0 12px; border-radius: 14px; background: rgba(128,128,160,.14); position: sticky; top: 0; z-index: 3; backdrop-filter: blur(8px); }
 .clst-tab { flex: 1; border: 0; background: transparent; color: inherit; font: 800 12.5px/1 var(--font-display); padding: 10px 4px; border-radius: 11px; cursor: pointer; opacity: .75; transition: background .15s, opacity .15s; }
 .clst-tab.on { background: linear-gradient(135deg, #FFD25A, #F2A81B); color: #3A2200; opacity: 1; box-shadow: 0 2px 8px rgba(242,168,27,.35); }
-.clst-tabs { overflow-x: auto; scrollbar-width: none; } .clst-tabs::-webkit-scrollbar { display: none; } .clst-tab { flex: 0 0 auto; padding: 10px 13px; }
+.clst-tabs { gap: 2px; overflow: hidden; } .clst-tab { flex: 1 1 auto; padding: 10px 3px; font-size: 12px; white-space: nowrap; } @media (max-width: 345px) { .clst-tab { font-size: 10.5px; padding: 10px 1px; } .clst-tabs { padding: 3px; } }
 .clqs { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
 .clq { padding: 12px; border-radius: 16px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .clq.can { border-color: rgba(255,210,90,.7); background: linear-gradient(135deg, rgba(255,210,90,.16), transparent); } .clq.done { opacity: .7; border-color: rgba(80,200,140,.4); }
@@ -6255,7 +6261,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     <button class="tab" type="button" data-tab="home" aria-current="page"><span class="tpill"><span data-icon="home"></span></span><span data-i18n="tabHome"></span></button>
     <button class="tab" type="button" data-tab="chat"><span class="tpill"><span data-icon="chat"></span></span><span data-i18n="tabChat"></span></button>
     <button class="tab" type="button" data-tab="rooms"><span class="tpill"><span data-icon="users"></span></span><span data-i18n="tabRooms"></span></button>
-    <button class="tab" type="button" data-tab="quests"><span class="tpill"><span data-icon="trophy"></span></span><span data-i18n="tabQ"></span></button>
+    <button class="tab" type="button" data-tab="quests"><span class="tpill"><span data-icon="quest"></span></span><span data-i18n="tabQ"></span></button>
     <button class="tab" type="button" data-tab="acct"><span class="tpill"><span data-icon="user"></span></span><span data-i18n="tabAcct"></span></button>
   </div>
 </nav>
@@ -7110,13 +7116,13 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       howKd5: 'Ceza: Kader Çarkı. Herkesin kendi tabancası var (6 yuva, 5+ kişide 5) ve içinde gizli bir bomba. Ceza alan bir yuva çeker; bomba çıkarsa elenir. Ceza aldıkça risk büyür: her oyuncunun risk yüzdesi ekranda yazar.',
       howKd6: 'Ceza alan oyuncu bir sonraki eli başlatır (elendiyse sırası gelen). Kartlar yeniden dağıtılır, yeni masa kartı çıkar. Son hayatta kalan kazanır. İpucu: elinde masa kartı azsa blöfü seyrek yap, çok yalan söyleyen yakalanır!',
       gamePgName: 'Golf Kapışması',
-      gamePgDesc: 'Herkes aynı anda mini golf oynar! Topu geriye çekip vur, rakibin topuna çarp, onu suya it ve deliğe en az vuruşta sok. 4 farklı parkur: köprü, kum, su ve flipper tamponları. 2–6 kişilik; eksik oyuncuları botlar tamamlar, çevrimiçi odalara uygun.',
+      gamePgDesc: 'Herkes aynı anda mini golf oynar! Topu geriye çekip vur ve deliğe en az vuruşta sok. 4 farklı parkur: köprü, kum, su ve flipper tamponları. 2–6 kişilik; eksik oyuncuları botlar tamamlar, çevrimiçi odalara uygun.',
       tagGolf: 'Golf',
       howPg1: 'Amaç: 4 deliği toplamda en az vuruşla bitirmek. Her delikte topunu çıplak yeşil alandan bayraklı deliğe sokman gerekir.',
-      howPg2: 'Nişan almak için parmağınla (ya da fareyle) ekranı geriye doğru sürükle: ok topun gideceği yönü, renk gücü gösterir. Noktalı çizgi ilk sekmeyi gösterir. Sonra VUR! tuşuna bas.',
-      howPg3: 'Herkes aynı anda vurur: herkes hazır olunca toplar birlikte yuvarlanır. Toplar birbirine çarpar, rakibini istediğin yere itebilirsin!',
+      howPg2: 'Nişan almak için parmağınla (ya da fareyle) ekranı geriye doğru sürükle: ok topun gideceği yönü, renk gücü gösterir. Sonra VUR! tuşuna bas.',
+      howPg3: 'Herkes aynı anda vurur: herkes hazır olunca toplar birlikte yuvarlanır. Toplar birbirine çarpmaz, kimse kimseyi engelleyemez; kapışma vuruş sayısında!',
       howPg4: 'Engeller: duvarlar topu sektirir, kırmızı tamponlar hızlandırır, kum yavaşlatır, suya düşersen +1 vuruş yazılır ve ilk yerine dönersin.',
-      howPg5: 'Bonus: bir rakibini topunla suya itersen −1 vuruş kazanırsın. Tek vuruşta deliğe sokmak ise tam bir şovdur!',
+      howPg5: 'Tek vuruşta deliğe sokmak tam bir şovdur!',
       howPg6: 'Bir delikte en fazla 7 vuruşun var; sokamazsan 8 sayılır. 4 deliğin sonunda toplam vuruşu en az olan kazanır.',
       tagCards: 'Kart', f7Goal: '200 puana kadar',
       howF71: 'Amaç: 200 puana ilk ulaşan olmak. Oyun eller halinde oynanır; her elde kart çekip puan toplarsın. Ortadaki desteden sırayla kart açılır, herkesin kartı masada açık durur.',
@@ -7233,6 +7239,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       nextRound: 'SONRAKİ TUR',
       finish: 'OYUNU BİTİR',
       gameOver: 'Oyun Bitti!',
+      soloTop: 'En iyi skorların', soloThis: 'Bu oyun', soloRank: 'Sıralamanda {r}. oldun', soloFirst: 'Yeni birinci! 🏆', soloOut: 'Sıralamaya giremedin, bir dahaki sefere!', soloRes: 'Sonuç',
       gameOverSub: 'Toplam puanın',
       seeResults: 'SONUÇLARI GÖR',
       resultsTitle: 'Sonuçlar',
@@ -8065,13 +8072,13 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       howKd5: 'The penalty is the Fate Wheel. Everyone has their own revolver (6 chambers, 5 with 5+ players) with one hidden bomb. The penalized player pulls a chamber; if it is the bomb they are out. Each penalty raises the risk, and every player’s risk percentage is shown.',
       howKd6: 'The penalized player starts the next round (or the next seat if they were eliminated). Cards are dealt again with a new table card. Last survivor wins. Tip: do not bluff too often, serial liars get caught!',
       gamePgName: 'Putt Party',
-      gamePgDesc: 'Everyone plays mini golf at the same time! Pull back and shoot, smash into rivals, knock them into the water and sink the ball in the fewest strokes. 4 courses with bridges, sand, water and pinball bumpers. 2–6 players; bots fill empty seats, great for online rooms.',
+      gamePgDesc: 'Everyone plays mini golf at the same time! Pull back and shoot, sink the ball in the fewest strokes. 4 courses with bridges, sand, water and pinball bumpers. 2–6 players; bots fill empty seats, great for online rooms.',
       tagGolf: 'Golf',
       howPg1: 'Goal: finish all 4 holes with the fewest total strokes. On each hole you have to sink the ball into the hole with the flag.',
-      howPg2: 'To aim, drag your finger (or mouse) backwards on the course: the arrow shows the direction and its color shows the power. The dotted line shows the first bounce. Then press SHOOT!',
-      howPg3: 'Everyone shoots at the same time: once all are ready, the balls roll together. Balls collide, so you can push your rivals around!',
+      howPg2: 'To aim, drag your finger (or mouse) backwards on the course: the arrow shows the direction and its color shows the power. Then press SHOOT!',
+      howPg3: 'Everyone shoots at the same time: once all are ready, the balls roll together. Balls do not collide, so nobody can block you; it is all about stroke count!',
       howPg4: 'Obstacles: walls bounce the ball, red bumpers launch it, sand slows it down, and if you fall in the water you get +1 stroke and go back to where you shot from.',
-      howPg5: 'Bonus: if you push a rival into the water with your ball you get −1 stroke. A hole in one is pure glory!',
+      howPg5: 'A hole in one is pure glory!',
       howPg6: 'You have at most 7 strokes per hole; if you cannot sink it, it counts as 8. After 4 holes the lowest total wins.',
       tagCards: 'Cards', f7Goal: 'First to 200',
       howF71: 'Goal: be the first to reach 200 points. The game is played in rounds; each round you draw cards to collect points. Cards come off the central deck and everyone’s cards stay face up on the table.',
@@ -8188,6 +8195,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       nextRound: 'NEXT ROUND',
       finish: 'FINISH GAME',
       gameOver: 'Game over!',
+      soloTop: 'Your best scores', soloThis: 'This game', soloRank: 'You placed #{r} in your ranking', soloFirst: 'New number one! 🏆', soloOut: 'Not in your top list this time!', soloRes: 'Result',
       gameOverSub: 'Your total score',
       seeResults: 'SEE RESULTS',
       resultsTitle: 'Results',
@@ -8324,6 +8332,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     unlock: svg('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>', '0 0 24 24', 2),
     plus: svg('<path d="M12 5v14M5 12h14"/>', '0 0 24 24', 2.4),
     enter: svg('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H4"/>', '0 0 24 24', 2.2),
+    quest: svg('<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3.5h6v1"/><path d="M8.5 10.5l1.5 1.5 2.5-2.5M8.5 16l1.5 1.5 2.5-2.5M14.5 11h2M14.5 16.5h2"/>', '0 0 24 24', 2),
     home: svg('<path d="M4 11.5L12 4l8 7.5V19a1.5 1.5 0 0 1-1.5 1.5H15V15H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>', '0 0 24 24', 2),
     bot: svg('<rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 8V4.5"/><circle cx="12" cy="3.6" r="1.1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5M2 13v3M22 13v3"/>', '0 0 24 24', 2),
     chat: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8.5h8M8 11.5h5"/>', '0 0 24 24', 2),
@@ -10730,12 +10739,33 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     var key = bestKey(), prev = parseInt(Prefs.get(key) || '0', 10), rec = total > prev;
     if (rec) { Prefs.set(key, String(total)); renderBest(); }
     if (Match.active) return matchCard(total);
-    setTimeout(function () { endEnrich(total, rec); }, 0);
-    return '<div class="rescard endfix"><div class="endtotal"><small data-i18n="gameOverSub"></small>' +
-      '<div><b class="bignum">' + total + '</b><span class="outof"> / ' + (Game.rounds * 1000) + '</span></div>' +
-      (rec ? '<span class="recbadge" style="align-self:center;margin-top:8px" data-i18n="newRecord"></span>' : '') + '</div>' +
-      '<button class="pbtn big" id="endAgain" type="button"><span data-i18n="playAgain"></span></button>' +
-      '<button class="pbtn big ghost" id="endBack" type="button"><span data-i18n="backToGames"></span></button></div>';
+    return soloFinalHtml(total, rec);
+  }
+  function soloTopStore(total) {
+    var key = bestKey() + '.top', arr = [], cur = null, rank = 0;
+    try { arr = JSON.parse(Prefs.get(key) || '[]'); } catch (e) { arr = []; } if (!Array.isArray(arr)) arr = [];
+    arr = arr.filter(function (x) { return x && typeof x.s === 'number'; });
+    if (total > 0) { cur = { s: total, t: Date.now(), cur: 1 }; arr.push(cur); }
+    arr.sort(function (a, b) { return b.s - a.s || (a.cur ? 1 : 0) - (b.cur ? 1 : 0) || b.t - a.t; });
+    arr.forEach(function (x, k) { if (x === cur) rank = k + 1; });
+    var keep = arr.slice(0, 10).map(function (x) { return { s: x.s, t: x.t }; });
+    try { Prefs.set(key, JSON.stringify(keep)); } catch (e) {}
+    return { list: arr.slice(0, 5), cur: cur, rank: rank, outside: cur && rank > 5 };
+  }
+  function soloFinalHtml(total, rec) {
+    var max = Game.rounds * 1000, pct = Math.round(total / max * 100), rate = pct >= 80 ? 4 : pct >= 60 ? 3 : pct >= 35 ? 2 : 1, on = rate - 1, st = '', k, en = I18N.lang === 'en';
+    for (k = 0; k < 3; k++) st += '<i class="' + (k < on ? 'on' : 'off') + '" style="--k:' + k + '">★</i>';
+    var T = soloTopStore(total), medals = ['🥇', '🥈', '🥉'];
+    function dt(x) { try { return new Date(x).toLocaleDateString(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' }); } catch (e) { return ''; } }
+    function row(x, k) { var me = x === T.cur; return '<div class="mrow' + (me ? ' me' : '') + (k === 0 ? ' first' : '') + '"><span class="mrk">' + (k < 3 ? medals[k] : (k + 1)) + '</span><span class="mnm">' + (me ? '<span data-i18n="soloThis"></span>' : escH(dt(x.t))) + '</span><b class="mtt">' + x.s + '</b></div>'; }
+    var rows = T.list.map(row).join('');
+    if (T.outside) rows += '<div class="soloGap">⋯</div>' + row(T.cur, T.rank - 1).replace('<span class="mrk">' + T.rank + '</span>', '<span class="mrk">' + T.rank + '</span>');
+    var wl = !total ? '' : T.rank === 1 ? '<div class="mwin" data-i18n="soloFirst"></div>' : T.outside || !T.rank ? '<div class="mwin sm" data-i18n="soloOut"></div>' : '<div class="mwin sm" ' + ta('soloRank', { r: T.rank }) + '></div>';
+    setTimeout(function () { var num = $('endNum'); if (!num) return; if (reduceMotion() || !total) { num.textContent = total; return; } var t0 = performance.now(); (function step(now) { var p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); num.textContent = Math.round(total * e); if (p < 1) requestAnimationFrame(step); })(t0); }, 30);
+    return '<i class="endfix" hidden></i><div class="mback mfin solofin"><button class="mclose" data-eb="1" type="button" aria-label="×">×</button><div class="mhead"><b data-i18n="gameOver"></b></div>' +
+      '<div class="mfbody"><div class="soloHero"><div class="endstars">' + st + '</div><div class="endscore"><b id="endNum">0</b><span> / ' + max + '</span></div><div class="endrate" data-i18n="rate' + rate + '"></div>' + (rec ? '<span class="recbadge" data-i18n="newRecord"></span>' : '') + '</div>' + wl +
+      (rows ? '<div class="mlbl soloTopL" data-i18n="soloTop"></div><div class="mtab">' + rows + '</div>' : '') +
+      '<div class="mfbtns"><button class="pbtn big" id="endAgain" type="button"><span data-i18n="playAgain"></span></button><button class="pbtn big ghost" id="endBack" type="button"><span data-i18n="backToGames"></span></button></div></div></div>';
   }
   function endOvClear() { [].slice.call(document.querySelectorAll('.endov')).forEach(function (n) { n.parentNode.removeChild(n); }); }
   function endEnrich(total, rec) {
@@ -10764,7 +10794,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   }
   function endClick(e) {
     if (e.target.closest('#endAgain')) launchGame();
-    else if (e.target.closest('#endBack')) Nav.popTo('cat');
+    else if (e.target.closest('#endBack, .mclose[data-eb]')) Nav.popTo('cat');
   }
 
   /* ---------- Göz Kararı ---------- */
@@ -18707,6 +18737,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     vn = b.vx * nx + b.vy * ny;
     if (vn < 0) { b.vx -= 1.82 * vn * nx; b.vy -= 1.82 * vn * ny; if (-vn > 90) S.ev.push({ t: S.t, k: 'wall', x: b.x, y: b.y, s: -vn }); }
   }
+  var PG_BALLHIT = false;
   function pgStep(S) {
     var c = S.c, B = S.b, i, j, k, b, sp, dx, dy, d, nx, ny, vn, any = false, hx = c.hole.x, hy = c.hole.y;
     for (i = 0; i < B.length; i++) {
@@ -18732,7 +18763,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       if (d < PG_HR + 5 && sp < 260 && d > 1e-6) { b.vx += dx / d * 14; b.vy += dy / d * 14; }
     }
     for (i = 0; i < B.length; i++) {
-      if (B[i].st !== 'm') continue;
+      if (B[i].st !== 'm' || !PG_BALLHIT) continue;
       for (j = 0; j < B.length; j++) {
         if (j === i || B[j].st !== 'm') continue; if (j < i && (B[j].vx !== 0 || B[j].vy !== 0)) continue;
         dx = B[i].x - B[j].x; dy = B[i].y - B[j].y; d = Math.sqrt(dx * dx + dy * dy);
@@ -19016,7 +19047,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       /* guc halkasi topun etrafinda */
       g.strokeStyle = col2; g.lineWidth = 3; g.globalAlpha = .9; g.beginPath(); g.arc(bx, by, 11 + pw * 5, -1.5708, -1.5708 + 6.2832 * pw); g.stroke(); g.globalAlpha = 1;
       /* kisa yon oku (ileri) */
-      var A0 = 14, A1 = 22 + pw * 12; g.strokeStyle = col2; g.fillStyle = col2; g.lineWidth = 4; g.beginPath(); g.moveTo(bx + ux * A0, by + uy * A0); g.lineTo(bx + ux * A1, by + uy * A1); g.stroke();
+      var A0 = 16, A1 = 38 + pw * 20; g.strokeStyle = col2; g.fillStyle = col2; g.lineWidth = 4; g.beginPath(); g.moveTo(bx + ux * A0, by + uy * A0); g.lineTo(bx + ux * A1, by + uy * A1); g.stroke();
       g.beginPath(); g.moveTo(bx + ux * (A1 + 8), by + uy * (A1 + 8)); g.lineTo(bx + ux * A1 + nx * 6, by + uy * A1 + ny * 6); g.lineTo(bx + ux * A1 - nx * 6, by + uy * A1 - ny * 6); g.closePath(); g.fill(); g.lineCap = 'butt';
     }
     for (i = PG.fxs.length - 1; i >= 0; i--) {
@@ -25477,7 +25508,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       g.p++; if (won) g.w++; if (score > g.b) g.b = score;
       var tn = Date.now(); this.h = this.h || []; this.h.unshift({ g: gid, w: won ? 1 : 0, s: score, t: tn }); this.h = this.h.slice(0, 40);
       this.q.push({ g: gid, w: won ? 1 : 0, s: score, t: tn }); this.persist(); this.flush();
-      try { var lv1 = cloudLvl(cloudXp()).l; if (lv1 > lv0) setTimeout(function () { toast('⬆ ' + clt('lvUp', { n: lv1 })); }, 900); cloudBadgeIds().forEach(function (b) { if (bb0.indexOf(b) < 0) { var d = cloudBadgeDef(b); setTimeout(function () { toast(d.i + ' ' + clt('newBdg', { n: I18N.lang === 'en' ? d.en : d.tr })); }, 2200); } }); } catch (e) {}
+      try { var lv1 = cloudLvl(cloudXp()).l; if (lv1 > lv0) setTimeout(function () { toast('⬆ ' + clt('lvUp', { n: lv1 })); }, 900); } catch (e) {}
     },
     flush: function () {
       var self = this; if (this.busy || !this.s || !this.q.length) return Promise.resolve(); this.busy = true;
@@ -25527,6 +25558,14 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     } else { if (Cloud.fromTab) document.body.classList.add('clpg'); o.className = 'cloudov'; o.innerHTML = '<div class="cloudcard"><button class="cloudx" id="clX" type="button" aria-label="×">×</button>' + html + '</div>'; }
     document.body.appendChild(o); return o;
   }
+  function cloudKbFit() {
+    var o = $('cloudOv'); if (!o || o.classList.contains('page') || !window.visualViewport) return;
+    var vv = window.visualViewport, card = o.firstChild;
+    if (vv.height < window.innerHeight - 80) { o.style.top = vv.offsetTop + 'px'; o.style.bottom = 'auto'; o.style.height = vv.height + 'px'; if (card) card.style.maxHeight = Math.max(160, vv.height - 24) + 'px'; }
+    else { o.style.top = ''; o.style.bottom = ''; o.style.height = ''; if (card) card.style.maxHeight = ''; }
+  }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', cloudKbFit); window.visualViewport.addEventListener('scroll', cloudKbFit); }
+  document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.closest && t.closest('.cloudov:not(.page)') && /^(INPUT|TEXTAREA)$/.test(t.tagName)) setTimeout(function () { cloudKbFit(); try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }, 320); });
   function cloudMsg(t, ok) { var m = $('cloudMsg'); if (m) { m.textContent = t || ''; m.className = 'cloudmsg' + (ok ? ' ok' : ''); } }
   var CL_EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var CL_EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -25718,7 +25757,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   document.addEventListener('input', function (e) { var i = e.target; if (i && i.id === 'clDelIn') { var g = $('clDelGo'); if (g) g.disabled = i.value.trim().toLocaleUpperCase(I18N.lang === 'en' ? 'en' : 'tr') !== clt('delWord'); } });
   document.addEventListener('change', function (e) { var i = e.target; if (i && i.id === 'clLbGame') { clLb.game = i.value; cloudStatsRefresh(); } });
   function cloudStatsBody() {
-    var b0 = cloudStatsBody0(), ix = b0.indexOf('<div class="clcards">'), sm = ix < 0 ? b0 : b0.slice(0, ix), gm = ix < 0 ? '' : b0.slice(ix), tabs = [['sum', 'tSum'], ['quest', 'tQ'], ['tour', 'tTr'], ['lb', 'tLb'], ['games', 'tGames'], ['bdg', 'tBdg'], ['his', 'tHis']], body;
+    var b0 = cloudStatsBody0(), ix = b0.indexOf('<div class="clcards">'), sm = ix < 0 ? b0 : b0.slice(0, ix), gm = ix < 0 ? '' : b0.slice(ix), tabs = [['sum', 'tSum'], ['quest', 'tQ'], ['lb', 'tLb'], ['games', 'tGames'], ['his', 'tHis']], body;
     if (clStTab === 'games') body = gm || ('<p class="cloudp">' + escH(clt('stEmpty')) + '</p>');
     else if (clStTab === 'quest') body = cloudQuestHtml();
     else if (clStTab === 'tour') body = cloudTrHtml();
