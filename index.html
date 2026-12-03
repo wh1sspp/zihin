@@ -4045,6 +4045,12 @@ html.pg-on .device, html.pg-on .stage { background: transparent; border-color: t
 .pgtick.pop { animation: pgtick 3.2s ease-out forwards; }
 .pgtick.k-sab { border-color: #FFD25A; color: #FFE08A; } .pgtick.k-sink, .pgtick.k-hio { border-color: #7DE8A0; color: #B8FFD2; } .pgtick.k-water { border-color: #6DB8FF; color: #BFE6FF; }
 @keyframes pgtick { 0% { opacity: 0; transform: translate(-50%, -8px); } 8% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; } }
+.pgclk { position: absolute; right: 8px; top: 8px; display: none; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 99px; background: rgba(8,30,20,.85); border: 1.5px solid #FFD25A; font: 900 16px/1 system-ui; color: #FFE08A; z-index: 3; pointer-events: none; }
+.pgclk.on { display: flex; }
+.pgclk.hot { border-color: #FF4B55; background: rgba(120,10,20,.92); color: #fff; font-size: 24px; padding: 6px 16px; animation: pgclkp .5s ease-in-out infinite alternate; }
+@keyframes pgclkp { from { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,75,85,.7); } to { transform: scale(1.18); box-shadow: 0 0 0 10px rgba(255,75,85,0); } }
+.pgcv.hot canvas { animation: pgcvh .5s ease-in-out infinite alternate; }
+@keyframes pgcvh { from { box-shadow: 0 14px 34px -10px rgba(0,0,0,.75), 0 0 0 3px rgba(255,75,85,.25); } to { box-shadow: 0 14px 34px -10px rgba(0,0,0,.75), 0 0 0 5px rgba(255,75,85,.95), 0 0 26px 4px rgba(255,75,85,.55); } }
 .pgmsg { flex: 0 0 auto; min-height: 16px; text-align: center; font: 800 12.5px/1.2 system-ui; color: #CFFFD8; }
 .pgctl { flex: 0 0 auto; display: flex; } .pgctl.gone { display: none; }
 .pgbtn { flex: 1 1 auto; height: 52px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #FFD25A, #F2A81B); color: #3A2200; font: 900 17px/1 system-ui; letter-spacing: .08em; cursor: pointer; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6), inset 0 -3px 0 rgba(0,0,0,.15); }
@@ -5546,7 +5552,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       </div>
       <div class="pgroot" id="pgRoot">
         <div class="pgsb" id="pgSb" data-n="4"></div>
-        <div class="pgcv" id="pgCv"><canvas id="pgCanvas" width="10" height="10"></canvas><div class="pgtick" id="pgTick"></div><div class="pgov" id="pgOv"></div></div>
+        <div class="pgcv" id="pgCv"><canvas id="pgCanvas" width="10" height="10"></canvas><div class="pgtick" id="pgTick"></div><div class="pgclk" id="pgClk"></div><div class="pgov" id="pgOv"></div></div>
         <div class="pgmsg" id="pgMsg"></div>
         <div class="pgctl" id="pgCtl"><button class="pgbtn" id="pgShoot" type="button" disabled><span id="pgShootL"></span></button></div>
       </div>
@@ -6686,7 +6692,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       modeCreateSub: 'Seçtiğin oyunları yapay zekaya karşı oyna.',
       aiTitle: 'Yapay Zekayla Oyna', aiSub: 'Oyunları seç, tur sayısını ve kaç yapay zeka olacağını ayarla.',
       soonBadge: 'YAKINDA',
-      gateReady: 'HAZIR', gateWaiting: 'Diğerleri bekleniyor…', gateStarting: 'Başlıyor!', gateYou: 'Sen', gateOk: 'Hazır', gateWait: 'Bekliyor', gateRounds: '{n} tur', gateHow: 'NASIL OYNANIR',
+      gateReady: 'HAZIR', gateUndo: 'VAZGEÇ', gateWaiting: 'Diğerleri bekleniyor…', gateStarting: 'Başlıyor!', gateYou: 'Sen', gateOk: 'Hazır', gateWait: 'Bekliyor', gateRounds: '{n} tur', gateHow: 'NASIL OYNANIR',
       gateTone1: 'Bir kare ötekilerden biraz farklı', gateTone2: 'Farklı kareye dokun', gateTone3: 'Ne kadar hızlıysan o kadar puan',
       gateEye1: 'Ekranda bir şekil çıkar', gateEye2: 'Ortasını gözünle bulup dokun', gateEye3: 'Doğruya yakın ve hızlıysan çok puan',
       gateSpot1: 'İki tablo neredeyse aynı', gateSpot2: 'Farklı kutuyu bul ve dokun', gateSpot3: 'Hızlı bulan çok puan alır',
@@ -7123,7 +7129,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       howPg3: 'Herkes aynı anda vurur: herkes hazır olunca toplar birlikte yuvarlanır. Toplar birbirine çarpmaz, kimse kimseyi engelleyemez; kapışma vuruş sayısında!',
       howPg4: 'Engeller: duvarlar topu sektirir, kırmızı tamponlar hızlandırır, kum yavaşlatır, suya düşersen +1 vuruş yazılır ve ilk yerine dönersin.',
       howPg5: 'Tek vuruşta deliğe sokmak tam bir şovdur!',
-      howPg6: 'Bir delikte en fazla 7 vuruşun var; sokamazsan 8 sayılır. 4 deliğin sonunda toplam vuruşu en az olan kazanır.',
+      howPg6: 'Vuruş sınırı yok. İlk oyuncu deliğe sokunca 35 saniye başlar, son 10 saniyede sayaç kırmızı yanıp söner. Süre dolunca sokamayanlar 8 sayılır. 4 deliğin sonunda toplam vuruşu en az olan kazanır.',
       tagCards: 'Kart', f7Goal: '200 puana kadar',
       howF71: 'Amaç: 200 puana ilk ulaşan olmak. Oyun eller halinde oynanır; her elde kart çekip puan toplarsın. Ortadaki desteden sırayla kart açılır, herkesin kartı masada açık durur.',
       howF72: 'Sıran gelince KART ÇEK ya da DUR dersin. Çektiğin sayı kartı önüne konur ve puanın artar. Aynı sayıdan ikincisini çekersen PATLARSIN: o elde 0 puan alırsın. DUR dersen puanın güvene girer ama o el bir daha kart çekemezsin. Her çekişten sonra sıra sonraki oyuncuya geçer.',
@@ -7642,7 +7648,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       modeCreateSub: 'Play your chosen games against AI.',
       aiTitle: 'Play vs AI', aiSub: 'Pick games, set the rounds and how many AI opponents you want.',
       soonBadge: 'SOON',
-      gateReady: 'READY', gateWaiting: 'Waiting for the others…', gateStarting: 'Starting!', gateYou: 'You', gateOk: 'Ready', gateWait: 'Waiting', gateRounds: 'Rounds: {n}', gateHow: 'HOW TO PLAY',
+      gateReady: 'READY', gateUndo: 'CANCEL', gateWaiting: 'Waiting for the others…', gateStarting: 'Starting!', gateYou: 'You', gateOk: 'Ready', gateWait: 'Waiting', gateRounds: 'Rounds: {n}', gateHow: 'HOW TO PLAY',
       gateTone1: 'One square is slightly different', gateTone2: 'Tap the odd square', gateTone3: 'The faster, the more points',
       gateEye1: 'A shape appears', gateEye2: 'Find its middle by eye and tap', gateEye3: 'Close and fast scores big',
       gateSpot1: 'The two tables are nearly identical', gateSpot2: 'Find the different box and tap it', gateSpot3: 'Faster finds score more',
@@ -8079,7 +8085,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       howPg3: 'Everyone shoots at the same time: once all are ready, the balls roll together. Balls do not collide, so nobody can block you; it is all about stroke count!',
       howPg4: 'Obstacles: walls bounce the ball, red bumpers launch it, sand slows it down, and if you fall in the water you get +1 stroke and go back to where you shot from.',
       howPg5: 'A hole in one is pure glory!',
-      howPg6: 'You have at most 7 strokes per hole; if you cannot sink it, it counts as 8. After 4 holes the lowest total wins.',
+      howPg6: 'There is no stroke limit. When the first player sinks the ball a 35-second timer starts and flashes red for the last 10 seconds. When it ends, anyone who has not sunk it counts as 8. After 4 holes the lowest total wins.',
       tagCards: 'Cards', f7Goal: 'First to 200',
       howF71: 'Goal: be the first to reach 200 points. The game is played in rounds; each round you draw cards to collect points. Cards come off the central deck and everyone’s cards stay face up on the table.',
       howF72: 'On your turn you either HIT or STAY. A number card you draw goes in front of you and adds to your score. Draw the same number twice and you BUST: you score 0 that round. STAY to bank your points, but you cannot draw again this round. After every hit the turn passes to the next player.',
@@ -17892,7 +17898,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   function f7HostAct(seat, n, k, v) {
     var G = F7.G; if (!G || F7.phase === 'idle') return;
     if (seat < 0 || seat >= G.se.length || n <= G.ack[seat]) return;
-    if (G.ph === 'ready') { if (k === 'r') { G.ack[seat] = n; G.se[seat].rd = 1; G.ver++; } return; }
+    if (G.ph === 'ready') { if (k === 'r' || k === 'u') { G.ack[seat] = n; G.se[seat].rd = k === 'r' ? 1 : 0; G.ver++; } return; }
     G.ack[seat] = n; var s = G.se[seat];
     if (k === 'h' || k === 's') {
       if (G.wait !== 'turn' || G.turn !== seat) return;
@@ -17958,7 +17964,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       evDeal: 'Kartlar dağıtılıyor…', evDraw: '{a} kart çekti', evBust: '{a} PATLADI!', evSc: '{a}, İkinci Şans ile kurtuldu', evStay: '{a} durdu', evFz: '{a}, {b} oyuncusunu dondurdu', evFzS: '{a} kendini dondurdu', evF3: '{a}, {b} oyuncusuna 3 kart çektiriyor', evF3S: '{a}, kendine 3 kart çektiriyor', evF7: '{a} YEDİLİ yaptı! +15', evScG: '{a}, İkinci Şans’ı {b} oyuncusuna verdi', evScD: 'İkinci Şans verilecek kimse yok, elendi', evShuf: 'Deste yeniden karıştırıldı', evRend: 'El bitti',
       pickFz: 'Dondur: kimi dondurmak istiyorsun?', pickF3: 'Üç Kart: kime çektirmek istiyorsun?', pickSc: 'İkinci Şans: kime vereceksin?', pickW: '{a} hedef seçiyor…', tapOne: 'Bir oyuncuya dokun',
       reT: 'El {n} bitti', reNext: 'Sonraki el birazdan başlıyor…', reOver: 'Oyun bitti!', reBust: 'Patladı', reF7: 'YEDİLİ +15', reOut: '{n} oyuncu 200’ü geçti', reWin: '{a} kazandı!',
-      fWin: 'Kazandın!', fLose: '{a} kazandı', fHost: 'Oda sahibi ayrıldı', helpClose: 'Anladım', rdOk: 'Hazır', rdWait: 'Hazır ✓ Diğerleri bekleniyor…', rdCount: 'Hazır: {a}/{b}', helpTitle: 'Yedili Risk nasıl oynanır?', fPts: '{n} puan', fRank: 'Sıralama' },
+      fWin: 'Kazandın!', fLose: '{a} kazandı', fHost: 'Oda sahibi ayrıldı', helpClose: 'Anladım', rdOk: 'Hazır', rdWait: 'Hazır ✓ Vazgeçmek için dokun', rdCount: 'Hazır: {a}/{b}', helpTitle: 'Yedili Risk nasıl oynanır?', fPts: '{n} puan', fRank: 'Sıralama' },
     en: { w: ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE'], inst: 'INSTANT', hold: 'KEEP', mul: 'DOUBLE', bon: 'BONUS', fz: 'FREEZE', f3a: 'TRIPLE', f3b: 'DRAW', sca: 'SECOND', scb: 'CHANCE',
       round: 'Round {n}', target: 'Goal {n}', hit: 'HIT', stay: 'STAY', risk: 'Bust risk {n}%', safe: 'Second Chance protects you', now: 'This round', wait: 'Turn: {n}', yours: 'Your turn!', you: 'You',
       tourN: 'Game {t}/{m}', frzBy: 'Frozen by {a}', lgDraw: '{a} drew: {c}', lgAsk: '{a} is using {c}…', cnFZ: 'Freeze', cnF3: 'Triple Draw', cnSC: 'Second Chance', lgT: 'Log', f3s: 'DRAW 3', f3by: '{a} made them draw', reTour: 'Game {n} finished', reTourNext: 'Next game starting soon…', reTW: '{a} wins the game!',
@@ -17967,7 +17973,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       evDeal: 'Dealing cards…', evDraw: '{a} drew a card', evBust: '{a} BUSTED!', evSc: '{a} was saved by Second Chance', evStay: '{a} stayed', evFz: '{a} froze {b}', evFzS: '{a} froze themselves', evF3: '{a} makes {b} draw three', evF3S: '{a} draws three', evF7: '{a} got SEVEN! +15', evScG: '{a} gave Second Chance to {b}', evScD: 'Nobody can take Second Chance, discarded', evShuf: 'Deck reshuffled', evRend: 'Round over',
       pickFz: 'Freeze: who do you want to freeze?', pickF3: 'Triple Draw: who draws three?', pickSc: 'Second Chance: who gets it?', pickW: '{a} is choosing a target…', tapOne: 'Tap a player',
       reT: 'Round {n} over', reNext: 'Next round starting soon…', reOver: 'Game over!', reBust: 'Bust', reF7: 'SEVEN +15', reOut: '{n} passed 200', reWin: '{a} wins!',
-      fWin: 'You won!', fLose: '{a} won', fHost: 'The host left', helpClose: 'Got it', rdOk: 'Ready', rdWait: 'Ready ✓ Waiting for the others…', rdCount: 'Ready: {a}/{b}', helpTitle: 'How to play Seven Streak', fPts: '{n} pts', fRank: 'Standings' }
+      fWin: 'You won!', fLose: '{a} won', fHost: 'The host left', helpClose: 'Got it', rdOk: 'Ready', rdWait: 'Ready ✓ Tap to cancel', rdCount: 'Ready: {a}/{b}', helpTitle: 'How to play Seven Streak', fPts: '{n} pts', fRank: 'Standings' }
   };
   function f7t(k, o) { var d = F7TX[I18N.lang] || F7TX.tr, s = d[k] !== undefined ? d[k] : F7TX.tr[k] || k; if (o) Object.keys(o).forEach(function (q) { s = s.replace('{' + q + '}', o[q]); }); return s; }
   var F7S = {
@@ -18066,12 +18072,12 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       '<div class="f7pc" style="--n:' + Math.max(list.length, 1) + '">' + list.join('') + '</div></div>';
   }
   function f7ShowHow(P, mode) {
-    var el = $('f7How'), me = P.se[F7.me], hum = 0, rd = 0, ls = '', steps = '', i, mine = !!(me && (me.rd || F7.pa));
-    P.se.forEach(function (s, j) { if (s.h) { var ok = s.rd || (j === F7.me && F7.pa); hum++; if (ok) rd++; ls += '<span class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : '…') + '</i>' + escH(s.av) + ' ' + escH(j === F7.me ? f7t('you') : s.n) + '</span>'; } });
+    var el = $('f7How'), me = P.se[F7.me], hum = 0, rd = 0, ls = '', steps = '', i, mine = !!(me && (F7.pa ? F7.pa.k === 'r' : me.rd));
+    P.se.forEach(function (s, j) { if (s.h) { var ok = (j === F7.me && F7.pa) ? F7.pa.k === 'r' : s.rd; hum++; if (ok) rd++; ls += '<span class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : '…') + '</i>' + escH(s.av) + ' ' + escH(j === F7.me ? f7t('you') : s.n) + '</span>'; } });
     for (i = 1; i <= 5; i++) steps += '<li>' + escH(I18N.t('howF7' + i)) + '</li>';
     var sc = el.querySelector('.f7hc'), top = sc ? sc.scrollTop : 0;
     if (mode === 'help') el.innerHTML = '<div class="f7hc"><div class="f7ht">' + escH(f7t('helpTitle')) + '</div><ol class="f7hsteps">' + steps + '</ol><button type="button" class="f7hgo" id="f7HowClose">' + escH(f7t('helpClose')) + '</button></div>';
-    else el.innerHTML = '<div class="f7hc"><div class="f7ht">' + escH(f7t('helpTitle')) + '</div><div class="f7rdc">' + escH(f7t('rdCount', { a: rd, b: hum })) + '</div><div class="f7rdl">' + ls + '</div><ol class="f7hsteps">' + steps + '</ol><button type="button" class="f7hgo" id="f7HowGo"' + (mine ? ' disabled' : '') + '>' + escH(f7t(mine ? 'rdWait' : 'rdOk')) + '</button></div>';
+    else el.innerHTML = '<div class="f7hc"><div class="f7ht">' + escH(f7t('helpTitle')) + '</div><div class="f7rdc">' + escH(f7t('rdCount', { a: rd, b: hum })) + '</div><div class="f7rdl">' + ls + '</div><ol class="f7hsteps">' + steps + '</ol><button type="button" class="f7hgo' + (mine ? ' undo' : '') + '" id="f7HowGo">' + escH(f7t(mine ? 'rdWait' : 'rdOk')) + '</button></div>';
     el.classList.add('on'); var n2 = el.querySelector('.f7hc'); if (n2 && top) n2.scrollTop = top;
   }
   function f7RdSync(P) {
@@ -18271,7 +18277,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   $('f7Panel').addEventListener('click', function (e) { endClick(e); });
   $('f7Sound').addEventListener('click', function () { Sound.set(!Sound.on); });
   $('f7Exit').addEventListener('click', function () { Nav.back(); });
-  $('f7How').addEventListener('click', function (e) { if (e.target.id === 'f7HowGo' && !e.target.disabled) { F7S.tap(); f7Do('r'); } else if (e.target.id === 'f7HowClose') $('f7How').classList.remove('on'); });
+  $('f7How').addEventListener('click', function (e) { if (e.target.id === 'f7HowGo' && !e.target.disabled) { F7S.tap(); var pf = F7.P && F7.P.se[F7.me]; f7Do((F7.pa ? F7.pa.k === 'r' : (pf && pf.rd)) ? 'u' : 'r'); } else if (e.target.id === 'f7HowClose') $('f7How').classList.remove('on'); });
   $('f7Help').addEventListener('click', function () { if (F7.P && F7.P.ph === 'ready') return; if (F7.P) f7ShowHow(F7.P, 'help'); });
   $('f7Sc').addEventListener('click', function () { var w = $('f7Sbw'), P = F7.P || (F7.G && f7Snap()); if (!P) return; if (w.classList.contains('on')) { w.classList.remove('on'); w.innerHTML = ''; } else { w.innerHTML = f7SbHtml(P); w.classList.add('on'); } });
   $('f7Sbw').addEventListener('click', function () { this.classList.remove('on'); this.innerHTML = ''; });
@@ -18284,12 +18290,12 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     tr: { you: 'Sen', auto: 'oto', round: 'El {n}', sub: 'Masa kartı: {r}', tbl: 'MASA KARTI', pile: 'Yerde: {n} kart', dealing: 'Kartlar dağıtılıyor…', yours: 'Sıra sende! 1–3 kart seçip kapalı sür ya da YALAN de.', yoursFirst: 'İlk hamle sende! 1–3 kart seçip kapalı sür.', yoursForce: 'Başka kartlı kimse kalmadı: YALAN demek zorundasın!', wait: 'Sıra: {n}', spec: 'Elendin, maçı izliyorsun', playBtn: 'OYNA', callBtn: 'YALAN!', pick: 'Kart seç (en fazla 3)', mine: 'Elin (sadece sen görürsün)', out: 'Elendin', risk: 'Risk %{n}', noClaim: 'Henüz kart oynanmadı', claim: '{a}: {k} × {r}', tm: 'Süre',
       evDeal: 'El {n}: masa kartı {r}', evPlay: '{a}: {k} kart sürdü ({r} dedi)', evCall: '{a}: YALAN! ({b} için)', evSafe: '{a} kurtuldu', evBoom: '💥 Elendi: {a}', evGend: '🏆 {a} kazandı!',
       ovCall: '{a}, {b} oyuncusuna YALAN! dedi', ovTable: 'Masa kartı: {r}', ovLie: 'YALAN YAKALANDI!', stLie: 'YALAN!', stTruth: 'DOĞRU!', ovTruth: 'DOĞRU SÖYLÜYORDU!', ovWho: 'Ceza alan: {a}', ovSpin: 'Kader Çarkı dönüyor…', ovSafe: 'KLİK! Kurtuldu', ovBoom: 'BOOM! Elendi', ovWin: '🏆 Kazanan: {a}', ovNext: 'Yeni el birazdan…', ovTap: 'Geçmek için dokun',
-      vTable: 'MASA KARTI', vLie: 'YALAN!', vTrue: 'DOĞRU', vRisk: 'Risk', vWin: 'Kazanan', vHand: '5 kart', rdOk: 'Hazır', rdWait: 'Hazır ✓ Diğerleri bekleniyor…', rdCount: 'Hazır: {a}/{b}', help: 'Nasıl oynanır?', helpClose: 'Anladım, oyna!', helpTitle: 'Blöf Destesi nasıl oynanır?', legend: 'Kartlar', legJ: 'Joker her kartın yerine geçer (doğru sayılır)', legR: 'Her sembolden 7’şer kart var', jokT: 'JOKER = HER KART', jokD: 'Joker her masa kartının yerine geçer: oynarsan her zaman DOĞRU sayılır. Yalan yakalanmaktan seni kurtarır, o yüzden iyi sakla!',
+      vTable: 'MASA KARTI', vLie: 'YALAN!', vTrue: 'DOĞRU', vRisk: 'Risk', vWin: 'Kazanan', vHand: '5 kart', rdOk: 'Hazır', rdWait: 'Hazır ✓ Vazgeçmek için dokun', rdCount: 'Hazır: {a}/{b}', help: 'Nasıl oynanır?', helpClose: 'Anladım, oyna!', helpTitle: 'Blöf Destesi nasıl oynanır?', legend: 'Kartlar', legJ: 'Joker her kartın yerine geçer (doğru sayılır)', legR: 'Her sembolden 7’şer kart var', jokT: 'JOKER = HER KART', jokD: 'Joker her masa kartının yerine geçer: oynarsan her zaman DOĞRU sayılır. Yalan yakalanmaktan seni kurtarır, o yüzden iyi sakla!',
       fWin: 'Kazandın!', fLose: '{a} kazandı', fHost: 'Oda sahibi ayrıldı', fRank: 'Sıralama', fAlive: 'Hayatta' },
     en: { you: 'You', auto: 'auto', round: 'Round {n}', sub: 'Table card: {r}', tbl: 'TABLE CARD', pile: 'On the table: {n}', dealing: 'Dealing cards…', yours: 'Your turn! Pick 1–3 cards to play face down, or call LIAR.', yoursFirst: 'You start! Pick 1–3 cards to play face down.', yoursForce: 'Nobody else has cards left: you must call LIAR!', wait: 'Turn: {n}', spec: 'You are out, watching the game', playBtn: 'PLAY', callBtn: 'LIAR!', pick: 'Pick cards (up to 3)', mine: 'Your hand (only you can see)', out: 'Out', risk: 'Risk {n}%', noClaim: 'No cards played yet', claim: '{a}: {k} × {r}', tm: 'Time',
       evDeal: 'Round {n}: table card {r}', evPlay: '{a}: played {k} card(s) (said {r})', evCall: '{a}: LIAR! (on {b})', evSafe: '{a} survived', evBoom: '💥 Out: {a}', evGend: '🏆 {a} wins!',
       ovCall: '{a} called LIAR on {b}', ovTable: 'Table card: {r}', ovLie: 'CAUGHT LYING!', stLie: 'LIE!', stTruth: 'TRUTH!', ovTruth: 'TOLD THE TRUTH!', ovWho: 'Penalty: {a}', ovSpin: 'The Fate Wheel is spinning…', ovSafe: 'CLICK! Safe', ovBoom: 'BOOM! Out', ovWin: '🏆 Winner: {a}', ovNext: 'Next round soon…', ovTap: 'Tap to skip',
-      vTable: 'TABLE CARD', vLie: 'LIAR!', vTrue: 'TRUE', vRisk: 'Risk', vWin: 'Winner', vHand: '5 cards', rdOk: 'Ready', rdWait: 'Ready ✓ Waiting for the others…', rdCount: 'Ready: {a}/{b}', help: 'How to play?', helpClose: 'Got it, play!', helpTitle: 'How to play Bluff Deck', legend: 'Cards', legJ: 'The Joker counts as any card (always true)', legR: 'There are 7 cards of each symbol', jokT: 'JOKER = ANY CARD', jokD: 'The Joker stands in for every table card: when you play it, it always counts as TRUE. It saves you from getting caught, so keep it safe!',
+      vTable: 'TABLE CARD', vLie: 'LIAR!', vTrue: 'TRUE', vRisk: 'Risk', vWin: 'Winner', vHand: '5 cards', rdOk: 'Ready', rdWait: 'Ready ✓ Tap to cancel', rdCount: 'Ready: {a}/{b}', help: 'How to play?', helpClose: 'Got it, play!', helpTitle: 'How to play Bluff Deck', legend: 'Cards', legJ: 'The Joker counts as any card (always true)', legR: 'There are 7 cards of each symbol', jokT: 'JOKER = ANY CARD', jokD: 'The Joker stands in for every table card: when you play it, it always counts as TRUE. It saves you from getting caught, so keep it safe!',
       fWin: 'You won!', fLose: '{a} won', fHost: 'The host left', fRank: 'Standings', fAlive: 'Alive' }
   };
   function kdt(k, o) { var d = KDTX[I18N.lang] || KDTX.tr, s = d[k] !== undefined ? d[k] : KDTX.tr[k] || k; if (o) Object.keys(o).forEach(function (q) { s = s.split('{' + q + '}').join(o[q]); }); return s; }
@@ -18346,7 +18352,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   function kdHostAct(seat, n, k, v) {
     var G = KD.G; if (!G || KD.phase === 'idle') return;
     if (seat < 0 || seat >= G.se.length || n <= G.ack[seat]) return;
-    if (G.ph === 'ready') { if (k === 'r') { G.ack[seat] = n; G.se[seat].rd = 1; G.ver++; } return; }
+    if (G.ph === 'ready') { if (k === 'r' || k === 'u') { G.ack[seat] = n; G.se[seat].rd = k === 'r' ? 1 : 0; G.ver++; } return; }
     if (G.ph !== 'turn' || G.wait !== 'turn' || G.turn !== seat) return;
     var s = G.se[seat]; G.ack[seat] = n;
     if (k === 'p') {
@@ -18642,10 +18648,10 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     KD.howMode = mode || 'help';
     if (mode === 'ready' && P) {
       var ls = '';
-      P.se.forEach(function (s, j) { if (s.h) { var ok = s.rd || (j === KD.me && KD.pa); hum++; if (ok) rd++; ls += '<span class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : '…') + '</i>' + escH(s.av) + ' ' + escH(j === KD.me ? kdt('you') : s.n) + '</span>'; } });
+      P.se.forEach(function (s, j) { if (s.h) { var ok = (j === KD.me && KD.pa) ? KD.pa.k === 'r' : s.rd; hum++; if (ok) rd++; ls += '<span class="' + (ok ? 'ok' : '') + '"><i>' + (ok ? '✓' : '…') + '</i>' + escH(s.av) + ' ' + escH(j === KD.me ? kdt('you') : s.n) + '</span>'; } });
       var cnt = '<div class="kdrdc">' + escH(kdt('rdCount', { a: rd, b: hum })) + '</div><div class="kdrdl">' + ls + '</div>';
       h = h.replace('<div class="kdleg">', cnt + '<div class="kdleg">');
-      if (me && (me.rd || KD.pa)) h = h.replace('<button type="button" class="kdgo" id="kdHowGo">' + escH(kdt('helpClose')) + '</button>', '<button type="button" class="kdgo" id="kdHowGo" disabled>' + escH(kdt('rdWait')) + '</button>');
+      if (me && (KD.pa ? KD.pa.k === 'r' : me.rd)) h = h.replace('<button type="button" class="kdgo" id="kdHowGo">' + escH(kdt('helpClose')) + '</button>', '<button type="button" class="kdgo undo" id="kdHowGo">' + escH(kdt('rdWait')) + '</button>');
       else h = h.replace('<button type="button" class="kdgo" id="kdHowGo">' + escH(kdt('helpClose')) + '</button>', '<button type="button" class="kdgo" id="kdHowGo">' + escH(kdt('rdOk')) + '</button>');
     }
     var sc = el.querySelector('.kdhc'), top = sc ? sc.scrollTop : 0;
@@ -18699,7 +18705,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   window.addEventListener('resize', function () { try { kdFit(); } catch (e) {} });
   $('kdHelp').addEventListener('click', function () { if (KD.howMode === 'ready') return; kdShowHow('help'); });
   $('kdHow').addEventListener('click', function (e) {
-    if (KD.howMode === 'ready') { if (e.target.id === 'kdHowGo' && !e.target.disabled) { KDS.tap(); kdDo('r'); } return; }
+    if (KD.howMode === 'ready') { if (e.target.id === 'kdHowGo' && !e.target.disabled) { KDS.tap(); var pk0 = KD.P && KD.P.se[KD.me]; kdDo((KD.pa ? KD.pa.k === 'r' : (pk0 && pk0.rd)) ? 'u' : 'r'); } return; }
     if (e.target === $('kdHow') || (e.target.id === 'kdHowGo')) $('kdHow').classList.remove('on');
   });
   $('kdPanel').addEventListener('click', function (e) { endClick(e); });
@@ -18707,7 +18713,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   $('kdExit').addEventListener('click', function () { Nav.back(); });
 
   /* ---------- Golf Kapışması ---------- */
-  var PG_W = 400, PG_H = 560, PG_R = 7, PG_HR = 11, PG_DT = 1 / 120, PG_VMAX = 760, PG_FR = 0.987, PG_SFR = 0.93, PG_CAP = 7;
+  var PG_W = 400, PG_H = 560, PG_R = 7, PG_HR = 11, PG_DT = 1 / 120, PG_VMAX = 760, PG_FR = 0.987, PG_SFR = 0.93, PG_CAP = 40, PG_HT = 35000;
   var PG_COL = ['#FF4D6D', '#3DA5FF', '#FFD23F', '#3DDC97', '#B77BFF', '#FF9F43'];
   var PG_WALLS = [{ x: 0, y: 0, w: 400, h: 14 }, { x: 0, y: 546, w: 400, h: 14 }, { x: 0, y: 0, w: 14, h: 560 }, { x: 386, y: 0, w: 14, h: 560 }];
   var PG_COURSES = [
@@ -18811,12 +18817,12 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   }
   var PG = { phase: 'idle', gen: 0, on: false, host: true, me: 0, G: null, P: null, early: [], iv: 0, fast: false, q: 0, pa: null, paShown: null, paAt: 0, fin: false, finAt: 0, lastSnap: 0, lastSend: 0, rv: -1, rt: 0, sentV: -1, evN: -1, myT: -1, endUntil: 0, howMode: '', rdKey: '', aim: null, locked: false, lockKey: '', anim: null, roKey: '', ovKey: '', sc: 1, ox: 0, oy: 0, lay: null, layKey: '', fxs: [], shake: 0, lastFrame: 0, raf: 0 };
   var PGTX = {
-    tr: { you: 'Sen', auto: 'oto', hole: 'Delik {n}/{m}', par: 'Par {n}', h1: 'Çıraklık', h2: 'Köprü Geçidi', h3: 'Flipper Bahçesi', h4: 'Zikzak Vadisi', d1: 'Düz yol, tek engel. Isınma turu!', d2: 'Suyu köprüden geç, kenarda kum var.', d3: 'Her yerde tampon var, toplar fırlar!', d4: 'Duvarların ucundan dolan, suya dikkat.', strokes: 'Vuruş', total: 'Toplam', aimHint: 'Topu geriye çek, bırak. Sonra VUR!', aimMine: 'Topu geriye doğru sürükleyip nişan al', shoot: 'VUR!', locked: 'Hazır ✓ Diğerleri bekleniyor…', waitOthers: 'Bekleniyor: {a}/{b} hazır', rolling: 'Toplar yuvarlanıyor…', sunkMe: 'Deliğe girdin! Diğerlerini bekle', failMe: 'Vuruş hakkın bitti', spec: 'Bekliyorsun',
-      evSink: '{a} deliğe soktu! ({k} vuruş)', evHio: '{a}: TEK VURUŞTA! 🔥', evWater: '{a} suya düştü (+1)', evSab: '{a}, {b} oyuncusunu suya itti! (−1)', evFail: '{a} vuruş hakkını bitirdi', evHole: 'Delik {n}: {t}', intro: 'DELİK {n}', pwr: 'Güç',
+    tr: { you: 'Sen', auto: 'oto', hole: 'Delik {n}/{m}', par: 'Par {n}', h1: 'Çıraklık', h2: 'Köprü Geçidi', h3: 'Flipper Bahçesi', h4: 'Zikzak Vadisi', d1: 'Düz yol, tek engel. Isınma turu!', d2: 'Suyu köprüden geç, kenarda kum var.', d3: 'Her yerde tampon var, toplar fırlar!', d4: 'Duvarların ucundan dolan, suya dikkat.', strokes: 'Vuruş', total: 'Toplam', aimHint: 'Topu geriye çek, bırak. Sonra VUR!', aimMine: 'Topu geriye doğru sürükleyip nişan al', shoot: 'VUR!', locked: 'Hazır ✓ Diğerleri bekleniyor…', waitOthers: 'Bekleniyor: {a}/{b} hazır', rolling: 'Toplar yuvarlanıyor…', sunkMe: 'Deliğe girdin! Diğerlerini bekle', failMe: 'Süre doldu', spec: 'Bekliyorsun',
+      evSink: '{a} deliğe soktu! ({k} vuruş)', evHio: '{a}: TEK VURUŞTA! 🔥', evWater: '{a} suya düştü (+1)', evSab: '{a}, {b} oyuncusunu suya itti! (−1)', evFail: '{a}: süre doldu', evHole: 'Delik {n}: {t}', intro: 'DELİK {n}', pwr: 'Güç',
       hend: 'Delik tamamlandı', hendTap: 'Geçmek için dokun', hendNext: 'Sıradaki delik birazdan…', colName: 'Oyuncu', colHole: 'Delik', colTot: 'Toplam', bn: 'Bonus', fWin: 'Kazandın!', fLose: '{a} kazandı', fHost: 'Oda sahibi ayrıldı', fStr: '{n} vuruş',
       rdOk: 'Anladım, hazırım!', rdWait: 'Diğerleri bekleniyor…', rdCount: 'Hazır: {a}/{b} — herkes onaylayınca oyun başlar', help: 'Nasıl oynanır?', helpClose: 'Anladım, oyna!', helpTitle: 'Golf Kapışması nasıl oynanır?', lgSand: 'Kum: topu yavaşlatır', lgWater: 'Su: +1 vuruş, geri döner', lgBump: 'Tampon: topu fırlatır', lgBall: 'Rakibi suya it: −1 vuruş' },
-    en: { you: 'You', auto: 'auto', hole: 'Hole {n}/{m}', par: 'Par {n}', h1: 'Warm-up', h2: 'Bridge Crossing', h3: 'Pinball Park', h4: 'Zigzag Valley', d1: 'Straight path, one obstacle. Warm up!', d2: 'Cross the water by the bridge, sand on the sides.', d3: 'Bumpers everywhere, balls go flying!', d4: 'Go around the wall ends, watch the water.', strokes: 'Strokes', total: 'Total', aimHint: 'Pull the ball back, release, then SHOOT!', aimMine: 'Drag backwards from the ball to aim', shoot: 'SHOOT!', locked: 'Ready ✓ Waiting for the others…', waitOthers: 'Waiting: {a}/{b} ready', rolling: 'Balls are rolling…', sunkMe: 'You are in! Wait for the others', failMe: 'Out of strokes', spec: 'Waiting',
-      evSink: '{a} sank it! ({k} strokes)', evHio: '{a}: HOLE IN ONE! 🔥', evWater: '{a} fell in the water (+1)', evSab: '{a} pushed {b} into the water! (−1)', evFail: '{a} ran out of strokes', evHole: 'Hole {n}: {t}', intro: 'HOLE {n}', pwr: 'Power',
+    en: { you: 'You', auto: 'auto', hole: 'Hole {n}/{m}', par: 'Par {n}', h1: 'Warm-up', h2: 'Bridge Crossing', h3: 'Pinball Park', h4: 'Zigzag Valley', d1: 'Straight path, one obstacle. Warm up!', d2: 'Cross the water by the bridge, sand on the sides.', d3: 'Bumpers everywhere, balls go flying!', d4: 'Go around the wall ends, watch the water.', strokes: 'Strokes', total: 'Total', aimHint: 'Pull the ball back, release, then SHOOT!', aimMine: 'Drag backwards from the ball to aim', shoot: 'SHOOT!', locked: 'Ready ✓ Waiting for the others…', waitOthers: 'Waiting: {a}/{b} ready', rolling: 'Balls are rolling…', sunkMe: 'You are in! Wait for the others', failMe: 'Time is up', spec: 'Waiting',
+      evSink: '{a} sank it! ({k} strokes)', evHio: '{a}: HOLE IN ONE! 🔥', evWater: '{a} fell in the water (+1)', evSab: '{a} pushed {b} into the water! (−1)', evFail: '{a}: time is up', evHole: 'Hole {n}: {t}', intro: 'HOLE {n}', pwr: 'Power',
       hend: 'Hole complete', hendTap: 'Tap to skip', hendNext: 'Next hole soon…', colName: 'Player', colHole: 'Hole', colTot: 'Total', bn: 'Bonus', fWin: 'You won!', fLose: '{a} won', fHost: 'The host left', fStr: '{n} strokes',
       rdOk: 'Got it, I am ready!', rdWait: 'Waiting for the others…', rdCount: 'Ready: {a}/{b} — the game starts when everyone confirms', help: 'How to play?', helpClose: 'Got it, play!', helpTitle: 'How to play Putt Party', lgSand: 'Sand: slows the ball', lgWater: 'Water: +1 stroke, back to start', lgBump: 'Bumper: bounces the ball hard', lgBall: 'Push a rival into water: −1 stroke' }
   };
@@ -18835,7 +18841,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   }
   function pgStartHole() {
     var G = PG.G, c, n = G.se.length;
-    G.hole++; c = PG_COURSES[G.hole]; G.ph = 'intro'; G.wait = ''; G.ro = null; G.res = null; G.hr = null; G.sinkN = 0; G.shotN = 0;
+    G.hole++; G.hdl = 0; c = PG_COURSES[G.hole]; G.ph = 'intro'; G.wait = ''; G.ro = null; G.res = null; G.hr = null; G.sinkN = 0; G.shotN = 0;
     G.se.forEach(function (s, k) { s.x = c.tee.x + (k - (n - 1) / 2) * 25; s.y = c.tee.y; s.sx = s.x; s.sy = s.y; s.st = 0; s.su = 0; s.fl = 0; s.so = 0; s.lk = 0; s.shot = null; s.bn = 0; s.bt = 0; s.hs = 0; });
     pgEv('hole', G.hole, -1, '');
     G.nextAt = PG.fast ? 0 : pgNow() + 2600; G.ver++;
@@ -18880,11 +18886,19 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     tch.forEach(function (t) { var s = G.se[t[0]]; s.bn++; if (s.st > 0) s.st--; pgEv('sab', t[0], t[1], ''); });
     G.se.forEach(function (s, i) { if (!s.su && !s.fl && s.st >= PG_CAP) { s.fl = 1; pgEv('fail', i, -1, ''); } });
     G.res = null; G.ro = null;
-    if (G.se.every(function (s) { return !pgActive(s); })) {
-      G.hr = G.se.map(function (s) { var sc = s.su ? s.st : PG_CAP + 1; s.hs = sc; s.tot += sc; return { sc: sc, su: s.su, bn: s.bn, tot: s.tot }; });
-      G.ph = 'hend'; G.wait = 'hend'; G.hendAt = PG.fast ? 0 : pgNow() + 6500; pgEv('hend', G.hole, -1, '');
-    } else pgBeginAim();
+    if (!G.hdl && !PG.fast && G.se.some(function (s) { return s.su; }) && G.se.some(function (s) { return !s.su && !s.fl; })) G.hdl = pgNow() + PG_HT;
+    if (G.hdl && pgNow() >= G.hdl) pgTimeUp();
+    if (G.se.every(function (s) { return !pgActive(s); })) pgEndHole();
+    else pgBeginAim();
     G.ver++;
+  }
+  function pgEndHole() {
+    var G = PG.G;
+    G.hr = G.se.map(function (s) { var sc = s.su ? s.st : Math.max(8, s.st + 1); s.hs = sc; s.tot += sc; return { sc: sc, su: s.su, bn: s.bn, tot: s.tot }; });
+    G.hdl = 0; G.ph = 'hend'; G.wait = 'hend'; G.hendAt = PG.fast ? 0 : pgNow() + 6500; pgEv('hend', G.hole, -1, '');
+  }
+  function pgTimeUp() {
+    var G = PG.G; G.se.forEach(function (s, i) { if (!s.su && !s.fl) { s.fl = 1; s.shot = null; s.lk = 0; pgEv('fail', i, -1, ''); } });
   }
   function pgAfterHend() {
     var G = PG.G;
@@ -18896,7 +18910,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
   function pgHostAct(seat, n, k, v) {
     var G = PG.G; if (!G || PG.phase === 'idle') return;
     if (seat < 0 || seat >= G.se.length || n <= G.ack[seat]) return;
-    if (G.ph === 'ready') { if (k === 'r') { G.ack[seat] = n; G.se[seat].rd = 1; G.ver++; } return; }
+    if (G.ph === 'ready') { if (k === 'r' || k === 'u') { G.ack[seat] = n; G.se[seat].rd = k === 'r' ? 1 : 0; G.ver++; } return; }
     if (G.ph !== 'aim') return;
     var s = G.se[seat]; if (!pgActive(s) || s.lk) return; G.ack[seat] = n;
     if (k === 'a' && v && isFinite(+v.vx) && isFinite(+v.vy)) { pgLock(seat, v); s.ms = 0; G.ver++; }
@@ -18912,6 +18926,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
         break;
       }
       if (G.ph === 'intro') { if (now >= G.nextAt) { pgBeginAim(); did = true; if (PG.fast) continue; } break; }
+      if (G.ph === 'aim' && G.hdl && now >= G.hdl) { pgTimeUp(); pgEndHole(); did = true; if (PG.fast) continue; break; }
       if (G.ph === 'aim') {
         G.se.forEach(function (s, i) {
           if (!pgActive(s) || s.lk) return;
@@ -18934,7 +18949,8 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     return { v: G.ver, h: G.hole, ph: G.ph, w: G.wait, win: G.win, nh: PG_COURSES.length, sn: G.shotN,
       se: G.se.map(function (s) { return { n: s.n, av: s.av, h: s.h ? 1 : 0, x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, st: s.st, tot: s.tot, su: s.su, fl: s.fl, so: s.so, lk: s.lk, bn: s.bn, hs: s.hs, au: (s.au || s.lf) ? 1 : 0, rd: s.rd ? 1 : 0 }; }),
       ro: G.ph === 'roll' ? G.ro : null, hr: G.hr, ev: G.ev, lg: G.lg.slice(-8), ack: G.ack,
-      tl: (G.dl && G.ph === 'aim') ? Math.max(0, Math.ceil((G.dl - now) / 1000)) : -1 };
+      tl: (G.dl && G.ph === 'aim') ? Math.max(0, Math.ceil((G.dl - now) / 1000)) : -1,
+      ht: (G.hdl && (G.ph === 'aim' || G.ph === 'roll')) ? Math.max(0, Math.ceil((G.hdl - now) / 1000)) : -1 };
   }
   /* ---- görsel ---- */
   function pgRng(seed) { var s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -19088,6 +19104,9 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     splash: function () { if (!BLS.ok() || !PGS.gate('sp', 120)) return; BLS.nz(0, 0.35, 'bandpass', 900, 300, 0.2, 0.9); BLS.tn(0.02, 520, 180, 0.2, 'sine', 0.08); },
     sink: function () { if (!BLS.ok() || !PGS.gate('sk', 120)) return; BLS.tn(0, 360, 160, 0.14, 'sine', 0.18); [880, 1175, 1568].forEach(function (f, i) { BLS.tn(0.12 + i * 0.08, f, f, 0.16, 'triangle', 0.1); }); },
     intro: function () { if (!BLS.ok()) return; [523, 659, 784].forEach(function (f, i) { BLS.tn(i * 0.1, f, f, 0.16, 'triangle', 0.1); }); },
+    clk: function (n) { if (!BLS.ok() || !PGS.gate('ck', 400)) return; var f = n <= 3 ? 1320 : 990; BLS.tn(0, f, f, 0.09, 'square', 0.1); if (n <= 3) BLS.tn(0.11, f * 1.25, f * 1.25, 0.09, 'square', 0.1); },
+    clk0: function () { if (!BLS.ok()) return; BLS.tn(0, 220, 120, 0.5, 'sawtooth', 0.16); },
+    clk1: function () { if (!BLS.ok() || !PGS.gate('c1', 800)) return; BLS.tn(0, 660, 660, 0.1, 'triangle', 0.1); BLS.tn(0.12, 880, 880, 0.14, 'triangle', 0.1); },
     turn: function () { if (!BLS.ok() || !PGS.gate('tn', 300)) return; BLS.tn(0, 880, 880, 0.08, 'sine', 0.08); BLS.tn(0.09, 1175, 1175, 0.12, 'sine', 0.08); }
   };
   function pgName(P, i) { return i === PG.me ? pgt('you') : P.se[i].n; }
@@ -19139,6 +19158,14 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     if (P.ph === 'aim' && PG.lockKey !== key) { PG.lockKey = key; PG.aim = null; PG.prev = null; if (!mine.su && !mine.fl) PGS.turn(); }
     if (P.ph === 'intro' && PG.ovKey !== 'i' + P.h) { PG.ovKey = 'i' + P.h; PGS.intro(); }
     $('pgMsg').textContent = pgMsg(P);
+    (function () {
+      var ht = P.ht, el = $('pgClk'), on = ht >= 0 && (P.ph === 'aim' || P.ph === 'roll'), hot = on && ht <= 10;
+      el.classList.toggle('on', on); el.classList.toggle('hot', hot); $('pgCv').classList.toggle('hot', hot);
+      if (on) {
+        el.textContent = '⏱ ' + ht;
+        if (PG.lastHt !== ht) { if (PG.lastHt === undefined || PG.lastHt < 0) PGS.clk1(); if (hot && ht > 0) PGS.clk(ht); if (ht === 0) PGS.clk0(); PG.lastHt = ht; }
+      } else PG.lastHt = -1;
+    })();
     var can = pgCanAim(P), has = !!PG.aim && PG.aim.pw > 0.03;
     $('pgShoot').disabled = !(can && has); $('pgShoot').className = 'pgbtn' + ((mine.lk || PG.pa) ? ' lk' : '');
     $('pgShootL').textContent = (mine.lk || PG.pa) ? '✓' : pgt('shoot');
@@ -19163,7 +19190,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       if (PG.P && m.s.v < PG.P.v) return;
       PG.lastSnap = Date.now(); var P = m.s;
       if (PG.pa && P.ack && P.ack[PG.me] >= PG.pa.n) PG.pa = null;
-      var changed = !PG.P || P.v !== PG.P.v || P.tl !== PG.P.tl || !PG.pa !== !PG.paShown;
+      var changed = !PG.P || P.v !== PG.P.v || P.tl !== PG.P.tl || P.ht !== PG.P.ht || !PG.pa !== !PG.paShown;
       PG.P = P; PG.paShown = PG.pa;
       if (changed) pgRender(P);
     }
@@ -19181,8 +19208,8 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
         if (b && b.left) s.lf = 1;
       });
       pgHostTick();
-      if (G.ver !== S.rv || (S.on && G.dl && now - S.rt > 900)) { S.rv = G.ver; S.rt = now; P = S.P = pgSnap(); pgRender(P); }
-      if (S.on && (G.ver !== S.sentV || now - S.lastSend > 900)) pgBroadcast();
+      if (G.ver !== S.rv || ((G.dl || G.hdl) && now - S.rt > (G.hdl ? 250 : 900))) { S.rv = G.ver; S.rt = now; P = S.P = pgSnap(); pgRender(P); }
+      if (S.on && (G.ver !== S.sentV || now - S.lastSend > (G.hdl ? 400 : 900))) pgBroadcast();
       if (G.ph === 'gend' && !S.finAt) S.finAt = now + 4500;
     } else {
       P = S.P;
@@ -29641,7 +29668,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
     var btn = el.querySelector('#gReady'), started = false;
     function btnHtml() {
       var n = st.filter(Boolean).length;
-      return '<span class="gr-ic">' + (st[0] ? '✓' : '✋') + '</span><span data-i18n="gateReady"></span><b class="gr-n">' + n + '/' + st.length + '</b>';
+      return '<span class="gr-ic">' + (st[0] ? '✓' : '✋') + '</span><span data-i18n="' + (st[0] ? 'gateUndo' : 'gateReady') + '"></span><b class="gr-n">' + n + '/' + st.length + '</b>';
     }
     function paintBtn() { btn.innerHTML = btnHtml(); I18N.apply(btn); btn.classList.toggle('done', st[0]); }
     paintBtn();
@@ -29657,13 +29684,23 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
       if (!p.me && !p.human) Gate.tm.push(setTimeout(function () { st[k] = true; refresh(); }, 700 + k * 450 + realRnd() * 1200));
     });
     if (Match.online) {
-      Gate.sync = function () { if (!Gate.el) return; players.forEach(function (p, k) { if (!p.me && p.human) st[k] = Online.isReady(p.id, Match.idx); }); refresh(); };
+      var openAt = Date.now();
+      Gate.sync = function () {
+        if (!Gate.el || started) return;
+        players.forEach(function (p, k) {
+          if (p.me || !p.human) return;
+          var pr = Online.peers[p.id];
+          st[k] = pr ? Online.isReady(p.id, Match.idx) : (Date.now() - openAt > 12000);
+        });
+        refresh();
+      };
       Gate.tm.push(setTimeout(function () { if (Gate.sync) Gate.sync(); }, 200));
+      Gate.tm.push(setInterval(function () { if (Gate.el && !started) { Online.hb(); if (Gate.sync) Gate.sync(); } }, 1000));
     }
     btn.addEventListener('click', function () {
-      if (started || st[0]) return;
-      st[0] = true; btn.disabled = true; Sound.play('tick');
-      if (Match.online) { Online.setReady(Match.idx); if (Gate.sync) { Gate.sync(); return; } }
+      if (started) return;
+      st[0] = !st[0]; Sound.play('tick');
+      if (Match.online) { Online.setReady(Match.idx, st[0]); if (Gate.sync) { Gate.sync(); return; } }
       refresh();
     });
     el.querySelector('.gx').addEventListener('click', gateClose);
@@ -29946,7 +29983,7 @@ body.clpg .cloudov:not(.page) { background: rgba(8,12,28,.35); }
         if (s.code === code && !s.st) { toast(I18N.t(Net.upN() ? 'olNotFound' : (Net.csp ? 'olCsp' : 'olNoNet')) + (Net.upN() ? '' : ' [' + (Net.csp || 'ws') + ']')); s.leave(false); box.innerHTML = ''; }
       }, 7500);
     },
-    setReady: function (gi) { this.rdy = gi; this.hb(); },
+    setReady: function (gi, on) { this.rdy = on === false ? gi - 1 : gi; this.hb(); },
     gone: function (p) { return Date.now() - p.seen > 15000; },
     isReady: function (id, gi) { var p = this.peers[id]; return !p || this.gone(p) || (p.e === this.epoch && p.r >= gi); },
     allDone: function (gi) {
